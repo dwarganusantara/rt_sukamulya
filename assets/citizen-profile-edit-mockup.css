@@ -1,0 +1,96 @@
+/* Edit Informasi Pribadi — HP mengikuti mockup 19 Des 2026 (lebar acuan 941 px, 1u = lebar layar / 941).
+   Header HP bersama (logo default proyek, lonceng + foto profil), judul bergambar, tab sebaris, form label-kiri,
+   kartu Foto Profil & Informasi Akun berdampingan. Tombol Kembali disembunyikan global di HP. Desktop tidak berubah. */
+@media(max-width:600px){
+ body:has(.pem-page) :is(.site-header,.citizen-back-bar){display:none!important}
+ body .pem-page{--u:calc(min(100vw,600px)/941);--navy:#0d2350;--org:#f26a12;padding-bottom:calc(150 * var(--u) + 40px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(180deg,#fffaf4,#fdf5ee 60%,#fff8f1)!important}
+ body .pem-page>.pem-brand{display:block!important}
+
+ /* Judul bergambar: 245u, gambar di kanan, teks di kiri */
+ body .pem-page .pe-hero{height:calc(245 * var(--u))!important;min-height:0!important;margin:calc(8 * var(--u)) 0 0;padding:0!important;background:transparent!important;overflow:hidden}
+ body .pem-page .pem-hero-art{display:block!important;position:absolute;top:0;right:0;left:auto!important;width:69%!important;height:100%!important;object-fit:cover;object-position:62% 30%;border-radius:calc(30 * var(--u)) 0 0 calc(30 * var(--u));-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+ body .pem-page .pe-hero-inner{height:100%!important;padding:0!important}
+ body .pem-page .pe-breadcrumb{display:none!important}
+ body .pem-page .pe-hero-copy{left:calc(62 * var(--u))!important;top:auto!important;bottom:calc(40 * var(--u));width:calc(420 * var(--u))!important}
+ body .pem-page .pe-hero h1{margin:0!important;font-size:calc(50 * var(--u))!important;font-weight:900;line-height:1.02!important;text-shadow:0 0 calc(10 * var(--u)) #fffaf4,0 0 calc(4 * var(--u)) #fffaf4}
+ body .pem-page .pe-hero p{display:none!important}
+
+ body .pem-page .pe-content{padding:0 calc(37 * var(--u)) 0!important;margin-top:calc(14 * var(--u))!important}
+
+ /* Tab sebaris */
+ body .pem-page .pem-tabs{display:flex!important;align-items:center;gap:0;height:calc(90 * var(--u));margin:0 0 calc(22 * var(--u))!important;padding:0 calc(10 * var(--u))!important;border:0!important;border-radius:999px!important;background:#fff!important;box-shadow:0 calc(8 * var(--u)) calc(22 * var(--u)) #71451c17!important}
+ body .pem-page .pem-tabs a{flex:1 1 auto;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:calc(22 * var(--u))!important;height:calc(68 * var(--u))!important;min-height:0!important;padding:0 calc(16 * var(--u))!important;border-radius:999px!important;color:var(--navy)!important;font-size:calc(24 * var(--u))!important;font-weight:700!important;white-space:nowrap;background:none!important;box-shadow:none!important}
+ body .pem-page .pem-tabs a+a{border-left:1.5px solid #ece6e0}
+ body .pem-page .pem-tabs a.active{flex:0 0 calc(298 * var(--u));border:0!important;background:linear-gradient(95deg,#ff8b22,#ff5b08)!important;color:#fff!important;box-shadow:0 calc(6 * var(--u)) calc(14 * var(--u)) #f16a1538!important}
+ body .pem-page .pem-tabs a.active+a{border-left:0}
+ body .pem-page .pem-tabs a svg{width:calc(38 * var(--u))!important;height:calc(38 * var(--u))!important;margin:0!important}
+ body .pem-page .pem-tabs a span{font-size:inherit!important}
+
+ /* Kartu Data Pribadi */
+ body .pem-page .pe-card{border:0!important;border-radius:calc(30 * var(--u))!important;background:#fff!important;box-shadow:0 calc(6 * var(--u)) calc(20 * var(--u)) #71451c12!important}
+ body .pem-page .pe-form-card{padding:calc(16 * var(--u)) calc(36 * var(--u)) calc(24 * var(--u))!important;margin-bottom:calc(26 * var(--u))!important}
+ body .pem-page .pe-card-title{display:flex!important;align-items:center;gap:calc(22 * var(--u))!important;margin:0 0 calc(16 * var(--u))!important;padding:0!important;border:0!important}
+ body .pem-page .pe-card-title>span{width:calc(64 * var(--u))!important;height:calc(64 * var(--u))!important;flex:none;border-radius:calc(16 * var(--u))!important}
+ body .pem-page .pe-card-title>span svg{width:calc(36 * var(--u))!important;height:calc(36 * var(--u))!important}
+ body .pem-page .pe-card-title h2{margin:0!important;color:var(--navy)!important;font-size:calc(38 * var(--u))!important;font-weight:800}
+ body .pem-page .pe-card-title p{display:none!important}
+
+ body .pem-page .pe-grid{display:grid!important;grid-template-columns:1fr!important;gap:calc(8 * var(--u))!important}
+ body .pem-page .pe-grid>label{display:grid!important;grid-template-columns:calc(268 * var(--u)) minmax(0,1fr)!important;align-items:center;gap:0!important;margin:0!important}
+ body .pem-page .pe-grid>label>strong{margin:0!important;color:var(--navy)!important;font-size:calc(24 * var(--u))!important;font-weight:800;white-space:nowrap}
+ body .pem-page .pe-grid>label>small,body .pem-page .pem-username{display:none!important}
+ body .pem-page .pe-control{position:relative;display:flex!important;align-items:center;min-height:0!important;height:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+ body .pem-page .pe-control>i{position:absolute;left:calc(22 * var(--u));top:50%;z-index:1;display:grid;place-items:center;width:calc(32 * var(--u));height:calc(32 * var(--u));transform:translateY(-50%);color:#5d6678;pointer-events:none}
+ body .pem-page .pe-control>i svg{width:calc(30 * var(--u))!important;height:calc(30 * var(--u))!important}
+ body .pem-page .pe-control :is(input,select,textarea){width:100%;height:calc(54 * var(--u))!important;min-height:0!important;margin:0!important;padding:0 calc(24 * var(--u)) 0 calc(80 * var(--u))!important;border:1.5px solid #d6dae2!important;border-radius:calc(14 * var(--u))!important;background-color:#f7f8fa!important;box-shadow:none!important;color:#1d2436!important;font-size:calc(26 * var(--u))!important;font-weight:500;line-height:1.2}
+ body .pem-page .pe-control textarea{padding-top:calc(12 * var(--u))!important;resize:none;overflow:hidden;white-space:nowrap}
+ body .pem-page .pe-control select{-webkit-appearance:none;appearance:none;background:#f7f8fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2436' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right calc(22 * var(--u)) center/calc(30 * var(--u)) no-repeat!important}
+ body .pem-page .pe-address textarea{height:calc(58 * var(--u))!important}
+ body .pem-page .pem-check{display:block!important;margin:calc(14 * var(--u)) 0 0 calc(12 * var(--u))!important}
+ body .pem-page .pem-check>strong{display:none!important}
+ body .pem-page .pem-check>span{display:flex;align-items:center;gap:calc(18 * var(--u))}
+ body .pem-page .pem-check input{width:calc(36 * var(--u));height:calc(36 * var(--u));margin:0;accent-color:var(--org)}
+ body .pem-page .pem-check i{color:#1d2436;font-size:calc(23 * var(--u));font-style:normal}
+
+ body .pem-page .pe-actions{display:grid!important;grid-template-columns:1fr!important;gap:calc(16 * var(--u))!important;margin:calc(30 * var(--u)) 0 0!important}
+ body .pem-page .pe-actions :is(button,a){display:flex!important;align-items:center;justify-content:center;gap:calc(22 * var(--u))!important;width:100%;height:calc(70 * var(--u))!important;min-height:0!important;margin:0!important;border-radius:999px!important;font-size:calc(29 * var(--u))!important;font-weight:800!important}
+ body .pem-page .pe-actions button{border:0!important;background:linear-gradient(95deg,#ff8b22,#f25c0a)!important;color:#fff!important;box-shadow:0 calc(8 * var(--u)) calc(18 * var(--u)) #f0601a40!important}
+ body .pem-page .pe-actions a{height:calc(64 * var(--u))!important;border:2px solid var(--org)!important;background:#fff!important;color:var(--org)!important}
+ body .pem-page .pe-actions svg{width:calc(36 * var(--u))!important;height:calc(36 * var(--u))!important}
+
+ /* Foto Profil + Informasi Akun berdampingan */
+ body .pem-page .pe-side{grid-template-columns:396fr 451fr!important;gap:calc(20 * var(--u))!important;align-items:stretch}
+ body .pem-page .pe-side .pe-card{margin:0!important;padding:calc(20 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u))!important}
+ body .pem-page .pe-side .pe-card>header{display:flex!important;align-items:center;gap:calc(18 * var(--u))!important;margin:0 0 calc(16 * var(--u))!important;padding:0!important;border:0!important}
+ body .pem-page .pe-side .pe-card>header>span{display:grid;place-items:center;width:calc(60 * var(--u))!important;height:calc(60 * var(--u))!important;flex:none;border-radius:calc(16 * var(--u))!important}
+ body .pem-page .pe-side .pe-card>header>span svg{width:calc(34 * var(--u))!important;height:calc(34 * var(--u))!important}
+ body .pem-page .pe-side .pe-card>header h2{margin:0!important;color:var(--navy)!important;font-size:calc(30 * var(--u))!important;font-weight:800;white-space:nowrap}
+ body .pem-page .pe-photo-card label{display:grid!important;justify-items:center;margin:0!important;padding:0!important;border:0!important;background:none!important}
+ body .pem-page .pe-photo-card .pe-avatar{position:relative;width:calc(180 * var(--u))!important;height:calc(180 * var(--u))!important;padding:calc(6 * var(--u));border:1.5px solid #ece3da;border-radius:50%;background:#fff}
+ body .pem-page .pe-photo-card .pe-avatar img{width:100%!important;height:100%!important;border-radius:50%;object-fit:cover}
+ body .pem-page .pe-photo-card .pe-avatar i{position:absolute;right:calc(-4 * var(--u));bottom:calc(4 * var(--u));display:grid;place-items:center;width:calc(56 * var(--u))!important;height:calc(56 * var(--u))!important;border:calc(4 * var(--u)) solid #fff;border-radius:50%;background:linear-gradient(145deg,#ff8b22,#f25c0a);color:#fff}
+ body .pem-page .pe-photo-card .pe-avatar i svg{width:calc(28 * var(--u))!important;height:calc(28 * var(--u))!important}
+ body .pem-page .pe-photo-card label>:is(b,small){display:none!important}
+ body .pem-page .pe-info-card ul{display:grid;gap:calc(18 * var(--u))!important;margin:0!important;padding:0!important}
+ body .pem-page .pe-info-card li{display:grid!important;grid-template-columns:calc(64 * var(--u)) minmax(0,1fr);align-items:center;gap:calc(20 * var(--u))!important;margin:0!important;padding:0!important;border:0!important}
+ body .pem-page .pe-info-card li:nth-child(n+3){display:none!important}
+ body .pem-page .pe-info-card li>i{width:calc(64 * var(--u))!important;height:calc(64 * var(--u))!important;border-radius:50%!important}
+ body .pem-page .pe-info-card li>i svg{width:calc(32 * var(--u))!important;height:calc(32 * var(--u))!important}
+ body .pem-page .pe-info-card li>span{color:#1d2436;font-size:calc(22 * var(--u))!important;line-height:1.35}
+ /* Input HP tetap terbaca (kalahkan aturan global 16px hanya di halaman ini) */
+ body .pem-page .pe-control :is(input,select,textarea):not([type=checkbox]){font-size:calc(26 * var(--u))!important}
+ body .pem-page .pe-side{align-items:stretch!important}
+ body .pem-page .pe-photo-card label{align-content:start!important;height:auto!important;min-height:0!important;cursor:pointer}
+ body .pem-page #pe-photo{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden;clip-path:inset(50%)}
+ body:has(.pem-page) .live-chat-float{display:none!important}
+ #pem .pe-control :is(input,select,textarea):not([type=checkbox]){font-size:calc(26 * var(--u))!important}
+ #pem .pe-address textarea{height:calc(54 * var(--u))!important;padding-top:calc(13 * var(--u))!important;line-height:1.1!important}
+ 
+ html body:has(#pem) .live-chat-float.live-chat-float{display:none!important}
+ #pem .pe-control :is(input,select,textarea){border-radius:calc(14 * var(--u))!important}
+ #pem .pe-control.pe-address>i{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+ #pem .pe-grid>label.pem-check{display:block!important}
+ #pem .pem-check>span{white-space:nowrap}
+ #pem .pe-control>i{font-size:0!important;line-height:0!important;padding:0!important;align-content:center!important;place-items:center!important}
+ #pem .pe-control>i svg{margin:0!important;position:static!important}
+}

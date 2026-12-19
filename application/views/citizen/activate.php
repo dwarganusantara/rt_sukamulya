@@ -5,7 +5,7 @@ $this->load->view('site/header',compact('title','settings','menu','citizen_regis
 $lock='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>';
 ?>
 <main class="citizen-shell citizen-register-shell"><div class="citizen-login-card citizen-register-card">
-<img class="register-card-illustration" src="<?= base_url('assets/mockup/login-logo.png') ?>" alt="" aria-hidden="true"><span class="register-eyebrow">PORTAL WARGA <i></i></span>
+<img class="register-card-illustration" src="<?= base_url('assets/mockup/logo.webp') ?>" alt="" aria-hidden="true"><span class="register-eyebrow">PORTAL WARGA <i></i></span>
 <?php if($invalid): ?>
 <h1>Tautan Tidak Berlaku</h1>
 <?php if($error): ?><div class="portal-error" role="alert"><?= html_escape($error) ?></div><?php endif; ?>

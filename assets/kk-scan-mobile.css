@@ -71,7 +71,7 @@
  .fui-scan-page .fui-manual-text small{color:var(--tx)!important;font-size:13px!important}
  .fui-scan-page .fui-manual-arrow{width:42px!important;height:42px!important;flex:none;display:grid;place-items:center;border-radius:50%!important;background:linear-gradient(140deg,var(--or2),var(--or))!important;color:#fff!important}
  .fui-scan-page .fui-manual-arrow svg{width:22px;height:22px}
- .fui-scan-page .fui-upload-main:after{content:"";display:block;height:30px;margin:-14px -4px 0;background:url("mockup/mobile-card-leaf.png") left bottom/52px no-repeat,url("mockup/mobile-card-leaf.png") right bottom/52px no-repeat;pointer-events:none}
+ .fui-scan-page .fui-upload-main:after{content:"";display:block;height:30px;margin:-14px -4px 0;background:url("mockup/mobile-card-leaf.webp") left bottom/52px no-repeat,url("mockup/mobile-card-leaf.webp") right bottom/52px no-repeat;pointer-events:none}
  .fui-scan-page .fui-notice{margin:12px 0 0;border-radius:14px}
 
  /* Tahap periksa hasil: tidak boleh melebar ke samping (tabel anggota scroll di dalam kartu) */
@@ -191,4 +191,52 @@
  .fui-scan-page .fui-scan-shell{display:block!important;width:100%!important}
  .kks-acc-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .kks-acc-count{font-size:12.5px}
+}
+
+/* ===== Desain HP 18 Des 2026 (mockup "Upload Kartu Keluarga"): kartu judul terpisah (awan | judul), ilustrasi KK di
+   lingkaran hijau, tombol Ambil Foto / Upload File, pil format & ukuran, Tips foto, "atau", Isi Data Manual. ===== */
+.kksx-mo{display:none}
+@media(max-width:600px){
+ .kksx-dt{display:none!important}.kksx-mo{display:inline!important}
+ .fui-scan-page .fui-upload-card{display:block!important}
+ .kksx-title{position:relative;display:grid!important;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:14px;min-height:118px;margin:12px 0 14px;padding:14px 16px 16px 12px;border:1px solid #fff;border-radius:24px;background:linear-gradient(180deg,#fffdfb,#fff6ee);box-shadow:0 10px 24px #c2551a14;overflow:hidden}
+ .kksx-cloud{position:relative;z-index:1;width:96px;height:auto;mix-blend-mode:multiply}
+ .kksx-title>div{position:relative;z-index:1;padding:4px 0 4px 14px;border-left:1.5px solid #e6dbd1}
+ .kksx-title h1{margin:0;color:#2b1a12;font-size:clamp(19px,5.6vw,23px);font-weight:900;line-height:1.15}
+ .kksx-title p{margin:6px 0 0;color:#3d4559;font-size:13px;line-height:1.35}
+ .kksx-leaf{position:absolute;bottom:-6px;width:54px;height:auto;mix-blend-mode:multiply;pointer-events:none;opacity:.9}
+ .kksx-leaf-l{left:-8px}.kksx-leaf-r{right:-8px;width:46px}
+ /* kartu unggah: judul, awan & daun lama disembunyikan */
+ .fui-scan-page .fui-dropzone{margin:0!important;padding:18px 16px 18px!important;border-radius:26px!important;background:#fffaf6!important}
+ .fui-scan-page .fui-dropzone>h2,.fui-scan-page .fui-dropzone>.kks-cloud,.fui-scan-page .fui-dropzone>.kks-leaf{display:none!important}
+ .fui-scan-page .fui-dropzone .kks-doc{display:block;width:84%!important;max-width:300px;margin:4px auto 16px!important;padding:16px 10px;border-radius:50%;background:radial-gradient(closest-side,#e2f1d2 0,#e9f5dc 72%,transparent 74%);box-sizing:content-box}
+ .fui-scan-page .fui-dropzone .kks-doc{width:72%!important;padding:18px 7%!important}
+ .fui-scan-page .fui-dropzone:has(.kks-doc) .kks-frame,.fui-scan-page .kks-corner{display:none!important}
+ .fui-scan-page .fui-upload-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px!important}
+ .fui-scan-page .fui-upload-actions .fui-btn{justify-content:center;min-height:50px!important;border-radius:16px!important;font-size:15.5px!important;white-space:nowrap}
+ .fui-scan-page .fui-upload-actions .fui-btn-outline{border:1.5px solid #f4b98a!important;background:#fff!important;color:#2b1a12!important}
+ .fui-scan-page .fui-format{display:flex!important;justify-content:center;align-items:center;gap:8px;margin:0 0 12px!important}
+ .fui-scan-page .fui-format .kks-fmt{min-height:36px;padding:0 12px;border-radius:12px;background:#eef6e8;color:#2b1a12;font-size:13px;font-weight:700}
+ .fui-scan-page .fui-format .kks-fmt>svg{width:20px;height:20px;color:#3d8a2a}
+ .fui-scan-page .fui-format>span:not(.kks-fmt){height:20px}
+ .fui-scan-page .fui-formats{text-align:center}
+ .fui-scan-page .fui-formats>summary{display:inline-flex!important;width:auto!important;min-height:38px;padding:0 18px!important;border:1px solid #cfe7c0!important;border-radius:999px!important;background:#eef8e6!important;color:#2f8a14!important;font-size:14.5px!important}
+ .fui-scan-page .fui-or{margin:14px 0 12px!important}
+ .fui-scan-page .fui-or span{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:15px!important;color:#6f7280!important}
+ .fui-scan-page .fui-manual-btn{min-height:74px;padding:12px 14px!important;border:0!important;border-radius:18px!important;background:#fff1e6!important;box-shadow:none!important}
+ .fui-scan-page .fui-manual-icon{width:50px!important;height:50px!important;background:#ffe0c8!important;color:#f05a0a!important}
+ .fui-scan-page .fui-manual-text strong{font-size:17px!important}
+ .fui-scan-page .fui-manual-text small{font-size:13.5px!important}
+ .fui-scan-page .fui-manual-arrow{width:28px!important;height:28px!important;background:none!important;color:#f05a0a!important;box-shadow:none!important}
+ .fui-scan-page .fui-manual-arrow>svg{display:none!important}
+ .fui-scan-page .fui-manual-arrow .kksx-mo svg{display:block;width:24px;height:24px}
+}
+@media(max-width:379px){
+ .kksx-title{grid-template-columns:76px minmax(0,1fr);gap:10px}.kksx-cloud{width:76px}
+ .fui-scan-page .fui-upload-actions .fui-btn{font-size:14px!important}
+ .fui-scan-page .fui-format .kks-fmt{padding:0 9px;font-size:12px}
+}@media(max-width:600px){
+ .fui-scan-page .fui-dropzone .kks-doc{width:86%!important;max-width:320px;padding:0!important;margin:2px auto 16px!important;border-radius:0;background:none!important}
+ .fui-scan-page .fui-upload-main:after,.fui-scan-page .fui-upload-main:before{display:none!important}
+ .fui-scan-page .fui-upload-main{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
 }

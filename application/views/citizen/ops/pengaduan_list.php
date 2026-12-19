@@ -1,6 +1,7 @@
 <?php $open_count = 0; foreach ($items as $it) if (in_array($it['status'], $open, TRUE)) $open_count++; ?>
 <link rel="stylesheet" href="<?= base_url('assets/mobile-warm.css') ?>?v=<?= filemtime(FCPATH.'assets/mobile-warm.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/pengaduan-mobile.css') ?>?v=<?= filemtime(FCPATH.'assets/pengaduan-mobile.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/pengaduan-mobile-compact.css') ?>?v=<?= filemtime(FCPATH.'assets/pengaduan-mobile-compact.css') ?>">
 <main class="letter-page cdx-page crd-page crd-ops mw-page pgm-page">
  <header class="mw-header mw-only"><?php $this->load->view('site/mobile_brand_header',array('settings'=>$settings??$this->Content_model->settings())); ?></header>
  <?php
@@ -12,11 +13,11 @@
  };
  ?>
  <section class="pgh mw-only" aria-labelledby="pgh-title">
-  <a class="pgh-back" href="<?= site_url('warga') ?>"><?= official_svg('back') ?><span>Kembali</span></a>
+  <a class="pgh-back app-back" href="<?= site_url('warga') ?>"><?= official_svg('back') ?><span>Kembali</span></a>
   <section class="pgh-hero">
    <span class="pgh-hero-icon" aria-hidden="true"><?= official_svg('megaphone') ?></span>
    <h1 id="pgh-title">Riwayat <b>Pengaduan</b></h1>
-   <img src="<?= base_url('assets/img/letters/mw-req-scene.png') ?>" alt="" aria-hidden="true">
+   <img src="<?= base_url('assets/img/letters/mw-req-scene.webp') ?>" alt="" aria-hidden="true">
   </section>
   <div class="pgh-stats" aria-label="Ringkasan pengaduan">
    <article><span><?= official_svg('doc') ?></span><div><small>Total</small><strong><?= count($items) ?></strong></div></article>
@@ -42,7 +43,7 @@
  </section>
 <div class="cdx-wrap">
  <?php $this->load->view('citizen/topbar', array('crumbs' => array(array('Beranda', 'warga'), array('Layanan Warga', 'warga/layanan'), array('Pengaduan & Aspirasi', '')))); ?>
- <section class="cdx-hero cpx-warm crd-hero"><span class="crd-hero-art" aria-hidden="true"><img src="<?= base_url('assets/mockup/announcement-hero-v2.png') ?>" alt=""></span><span class="cdx-hero-icon"><?= official_svg('megaphone') ?></span><div><h1>Pengaduan &amp; <b>Aspirasi</b></h1><p>Laporkan masalah lingkungan atau sampaikan usulan. Setiap laporan mendapat nomor tiket yang bisa Anda pantau.</p></div></section>
+ <section class="cdx-hero cpx-warm crd-hero"><span class="crd-hero-art" aria-hidden="true"><img src="<?= base_url('assets/mockup/announcement-hero-v2.webp') ?>" alt=""></span><span class="cdx-hero-icon"><?= official_svg('megaphone') ?></span><div><h1>Pengaduan &amp; <b>Aspirasi</b></h1><p>Laporkan masalah lingkungan atau sampaikan usulan. Setiap laporan mendapat nomor tiket yang bisa Anda pantau.</p></div></section>
  <?php $this->load->view('citizen/ops/_flash'); ?>
  <section class="cdx-metrics four" aria-label="Ringkasan pengaduan">
   <article class="blue"><span class="cdx-icon"><?= official_svg('doc') ?></span><div><small>Total Tiket</small><strong><?= count($items) ?></strong><em>Semua laporan</em></div></article>

@@ -46,10 +46,10 @@ $calendar_art = '<svg class="agx-calart" viewBox="0 0 120 120" aria-hidden="true
 <link rel="stylesheet" href="<?= base_url('assets/agenda-detail.css') ?>?v=<?= filemtime(FCPATH . 'assets/agenda-detail.css') ?>">
 <main class="agx<?= $is_citizen ? ' agx--shell' : '' ?>">
  <section class="agx-hero">
-  <span class="agx-hero-bg" aria-hidden="true"><img src="<?= base_url('assets/img/dashboard/footer-banner-v2.jpg') ?>" alt="" decoding="async"></span>
+  <span class="agx-hero-bg" aria-hidden="true"><img src="<?= base_url('assets/img/dashboard/footer-banner-v2.webp') ?>" alt="" decoding="async"></span>
   <div class="agx-wrap">
    <div class="agx-top">
-    <a class="agx-back" href="<?= site_url('agenda') ?>"><?= $ic($I['back']) ?>Kembali</a>
+    <a class="agx-back app-back" href="<?= site_url('agenda') ?>"><?= $ic($I['back']) ?>Kembali</a>
     <nav class="agx-crumb" aria-label="Breadcrumb"><a href="<?= site_url($is_citizen ? 'warga' : '') ?>"><?= $ic($I['home'], 17) ?>Beranda</a><i aria-hidden="true">›</i><a href="<?= site_url('agenda') ?>">Agenda</a><i aria-hidden="true">›</i><span aria-current="page">Detail Agenda</span></nav>
    </div>
    <div class="agx-head">
@@ -76,7 +76,7 @@ $calendar_art = '<svg class="agx-calart" viewBox="0 0 120 120" aria-hidden="true
    </figure>
    <div class="agx-foot">
     <div class="agx-desc"><span class="agx-desc-ic"><?= $ic($I['store'], 24) ?></span><div class="agx-body"><?= $safe ?></div></div>
-    <a class="agx-btn" href="<?= site_url('agenda') ?>"><?= $ic($I['back']) ?>Kembali ke Agenda</a>
+      <a class="agx-btn app-back" href="<?= site_url('agenda') ?>"><?= $ic($I['back']) ?>Kembali ke Agenda</a>
    </div>
   </article>
 

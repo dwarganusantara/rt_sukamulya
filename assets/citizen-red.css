@@ -468,3 +468,5 @@ body.citizen-shell-body{background:radial-gradient(60% 40% at 0 30%,#fff0f4 0,tr
  .pfr .public-footer-meta{margin-top:14px!important;padding:30px 18px 16px!important;gap:4px!important;background-size:100% 26px,auto!important}
 }
 @media (max-width:600px){.crd-home .home-content-grid .agenda-card{margin-top:12px!important}}
+/* 18 Des 2026: hiasan gelombang merah + siluet kampung (.crd-deco) tidak dipakai di HP; ruang bawah cukup untuk navigasi bawah. */
+@media(max-width:767px){.crd-deco,.rwm-page .rwm-landscape,.ppm-page .ppm-landscape{display:none!important}.crd-page{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}}

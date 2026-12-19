@@ -20,7 +20,7 @@ if (!function_exists('citizen_shell_vars')) {
         $app = dui_title_case($settings['site_name'] ?? 'RT Digital Warga Nusantara');
         $words = preg_split('/\s+/', $app);
         $slogan = trim((string) ($settings['slogan'] ?? '')) ?: (string) $CI->config->item('dashboard_slogan_default', 'dashboard');
-        $logo = trim((string) ($settings['logo'] ?? '')); if ($logo === '' || !is_file(FCPATH . $logo)) $logo = 'assets/mockup/logo.png';
+        $logo = trim((string) ($settings['logo'] ?? '')); if ($logo === '' || !is_file(FCPATH . $logo)) $logo = 'assets/mockup/logo.webp';
         $logo_icon = trim((string) ($settings['logo_icon'] ?? '')); if ($logo_icon === '' || !is_file(FCPATH . $logo_icon)) $logo_icon = $logo;
         $footer_default = (string) $CI->config->item('dashboard_footer_default', 'dashboard');
         $footer_art = trim((string) ($settings['citizen_footer_image'] ?? ''));
@@ -31,7 +31,7 @@ if (!function_exists('citizen_shell_vars')) {
         if (!$avatar) {
             $photos = glob(FCPATH . 'uploads/profiles/citizen_' . $id . '_*') ?: array();
             usort($photos, function ($a, $b) { return filemtime($b) <=> filemtime($a); });
-            $avatar = $photos ? 'uploads/profiles/' . basename($photos[0]) : (($citizen['gender'] ?? 'female') === 'male' ? 'assets/mockup/citizen-avatar-male.png' : 'assets/mockup/citizen-avatar-female.png');
+            $avatar = $photos ? 'uploads/profiles/' . basename($photos[0]) : (($citizen['gender'] ?? 'female') === 'male' ? 'assets/mockup/citizen-avatar-male.webp' : 'assets/mockup/citizen-avatar-female.webp');
         }
 
         $notify = $given['notify'] ?? NULL;

@@ -5,7 +5,7 @@ $leader=NULL;$members=array();
 foreach($items as $candidate){if(empty($candidate['parent_id'])){$leader=$candidate;break;}}
 if(!$leader&&$items)$leader=$items[0];
 if($leader){foreach($items as $candidate){if((int)$candidate['id']!==(int)$leader['id'])$members[]=$candidate;}}
-$hero=$settings['structure_page_image']??'assets/mockup/home-hero-v4.png';
+$hero=$settings['structure_page_image']??'assets/mockup/home-hero-v4.webp';
 $photo=function($item){return !empty($item['photo'])?base_url(html_escape($item['photo'])):'';};
 ?>
 <main class="org-public">

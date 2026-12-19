@@ -39,7 +39,7 @@ class Tampilan extends Ops_Controller
                 if ($go === 'reset_default') {
                     if ($this->input->post('confirm') !== 'RESET') throw new RuntimeException('Konfirmasi reset belum diberikan.');
                     $id = $this->ui_theme->publish($this->ui_theme->default_config(), 'reset', 'Reset ke Default (Oranye Harmoni)', $this->admin_id, $this->actor_name());
-                    $this->Content_model->save_settings(array('logo' => 'assets/mockup/logo.png'), 'Reset tampilan: logo bawaan');
+                    $this->Content_model->save_settings(array('logo' => 'assets/mockup/logo.webp'), 'Reset tampilan: logo bawaan');
                     $this->ui_theme->discard_draft($key);
                     $this->audit('ui_reset', 'ui_config:' . $id, 'Reset ke Default');
                     $this->back($back, 'Semua pengaturan tampilan dipulihkan ke desain asli Oranye Harmoni. Data tidak berubah.');

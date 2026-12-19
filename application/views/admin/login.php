@@ -1,7 +1,7 @@
 <?php
 $login_settings = $this->Content_model->settings();
 $custom_logo = $login_settings['logo'] ?? '';
-$login_logo = (!$custom_logo || $custom_logo === 'assets/mockup/logo.png') ? 'assets/mockup/login-logo.png' : $custom_logo;
+$login_logo = (!$custom_logo || $custom_logo === 'assets/mockup/logo.webp') ? 'assets/mockup/login-logo.webp' : $custom_logo;
 ?>
 <!doctype html>
 <html lang="id">
@@ -15,7 +15,7 @@ $login_logo = (!$custom_logo || $custom_logo === 'assets/mockup/logo.png') ? 'as
 <body class="community-login">
 <main class="login-stage">
     <div class="login-lockup" aria-label="Digital Warga Nusantara">
-        <img src="<?= base_url('assets/mockup/login-logo.png') ?>" alt="">
+        <img src="<?= base_url('assets/mockup/login-logo.webp') ?>" alt="">
         <strong>Digital Warga<br>Nusantara</strong>
     </div>
     <form class="community-card" method="post" action="<?= site_url('admin/login') ?>">

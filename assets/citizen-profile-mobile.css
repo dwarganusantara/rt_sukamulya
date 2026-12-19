@@ -1,0 +1,96 @@
+/* Profil Saya — versi HP (<=600px), mockup 18 Des 2026. Header krem-oranye & hiasan bawah: mobile-orange-shell.css (.mos-page).
+   Responsif 320–600px; tablet/desktop tetap tampilan lama (.pfy-hero, .pfy-stats, .pfy-columns, Akses Cepat). */
+.pfm{display:none}
+@media(max-width:600px){
+ body.portal-body .pfy-page.mos-page{--or:#f26a10;--or2:#ff9a2e;--nv:#0d1b3e;--tx:#3d4559;--mt:#6f7280;background:linear-gradient(180deg,#fdf8f4,#fdf3ea 75%)!important;font-family:Nunito,'Segoe UI',sans-serif}
+ body.portal-body .pfy-page.mos-page .pfy-hero,body.portal-body .pfy-page.mos-page .pfy-stats,body.portal-body .pfy-page.mos-page .pfy-columns,body.portal-body .pfy-page.mos-page .pfy-content>.pfx-card{display:none!important}
+ body.portal-body .pfy-page.mos-page .pfy-content{width:auto!important;max-width:none!important;margin:0!important;padding:0 14px!important}
+ .pfm{display:block;padding:0 0 6px;color:var(--nv)}
+ .pfm *{box-sizing:border-box}
+ .pfm a{text-decoration:none}
+ .pfm svg{flex:none}
+
+ /* Breadcrumb */
+ .pfm-crumb{display:flex;align-items:center;gap:8px;margin:14px 2px 0;font-size:14.5px;font-weight:600}
+ .pfm-crumb a{display:inline-flex;align-items:center;gap:8px;color:var(--nv)!important}
+ .pfm-crumb a svg{width:20px;height:20px}
+ .pfm-crumb i{color:var(--mt);font-style:normal}
+ .pfm-crumb b{color:var(--or);font-weight:800}
+
+ /* Judul + ilustrasi rumah */
+ .pfm-hero{position:relative;min-height:112px;margin:6px -14px 0;padding:4px 14px 20px;overflow:hidden}
+ .pfm-hero>div{position:relative;z-index:1}
+ .pfm-hero h1{margin:0;color:var(--nv);font-size:clamp(30px,10vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.5px}
+ .pfm-hero h1 b{color:var(--or);font-weight:900}
+ .pfm-hero p{max-width:66%;margin:6px 0 0;color:var(--tx);font-size:clamp(12.5px,3.6vw,14px);font-weight:600;line-height:1.35}
+ .pfm-hero img{position:absolute;right:-8px;bottom:0;width:clamp(130px,42vw,190px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%);pointer-events:none}
+
+ /* Kartu dasar */
+ .pfm-card{margin:12px 0 0;padding:14px 12px;border:1px solid #fff;border-radius:22px;background:#fffdfb;box-shadow:0 8px 22px #c2551a14}
+
+ /* Identitas */
+ .pfm-id{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+ .pfm-avatar{position:relative;width:clamp(72px,20vw,92px);aspect-ratio:1}
+ .pfm-avatar img{display:block;width:100%;height:100%;object-fit:cover;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #fbd3b6,0 8px 18px #c2551a26}
+ .pfm-avatar label{position:absolute;right:-2px;bottom:0;display:grid;place-items:center;width:32px;height:32px;border:3px solid #fff;border-radius:50%;background:linear-gradient(160deg,#ff6a3d,#e8401a);color:#fff;cursor:pointer;box-shadow:0 4px 10px #e8401a4d}
+ .pfm-avatar label:focus-visible{outline:3px solid #2364d2;outline-offset:2px}
+ .pfm-id-tx{display:grid;justify-items:start;gap:6px;min-width:0}
+ .pfm-id-tx h2{margin:0;max-width:100%;color:var(--nv);font-size:clamp(18px,5.6vw,22px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+ .pfm-active{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 6px;border-radius:999px;background:#ddf5d8;color:#1d7a32;font-size:12.5px;font-weight:800;white-space:nowrap}
+ .pfm-active svg{color:#23a03a}
+ .pfm-id-tx form{margin:0}
+ .pfm-remove{padding:0;border:0;background:none;color:#c52a3a;font:700 12px Nunito,'Segoe UI',sans-serif;text-decoration:underline;cursor:pointer}
+ .pfm-edit{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;background:#ffe9d9;color:var(--or)!important;font-size:13.5px;font-weight:800;white-space:nowrap;box-shadow:inset 0 0 0 1px #fdd4b6}
+
+ /* Ringkasan 4 kotak */
+ .pfm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px}
+ .pfm-stats a{display:grid;justify-items:center;align-content:center;gap:4px;min-width:0;padding:12px 4px;border-radius:16px;text-align:center}
+ .pfm-stats span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#fff;box-shadow:0 4px 9px #0000001f}
+ .pfm-stats strong{color:var(--nv);font-size:clamp(11.5px,3.4vw,13.5px);font-weight:800;line-height:1.2}
+ .pfm-stats b{color:var(--nv);font-size:clamp(19px,6vw,24px);font-weight:900;line-height:1}
+ .pfm-stats .t-orange{background:linear-gradient(160deg,#fff6ee,#ffe9d6)}.pfm-stats .t-orange span{background:linear-gradient(160deg,#ffa24a,#f26a10)}
+ .pfm-stats .t-blue{background:linear-gradient(160deg,#eef5ff,#dceaff)}.pfm-stats .t-blue span{background:linear-gradient(160deg,#4fa0ff,#1f62e0)}
+ .pfm-stats .t-green{background:linear-gradient(160deg,#effbf0,#dbf3de)}.pfm-stats .t-green span{background:linear-gradient(160deg,#3fcf6b,#149247)}
+ .pfm-stats .t-purple{background:linear-gradient(160deg,#f6f0ff,#ebe0ff)}.pfm-stats .t-purple span{background:linear-gradient(160deg,#b46cff,#7c3aed)}
+
+ /* Judul kartu */
+ .pfm-h{display:flex;align-items:center;gap:12px;margin:0 2px 12px;color:var(--nv);font-size:clamp(18px,5.4vw,21px);font-weight:900}
+ .pfm-h span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff}
+ .pfm-h .t-red{background:linear-gradient(160deg,#ff5468,#d91f35);box-shadow:0 5px 12px #d91f3540}
+
+ /* Informasi akun */
+ .pfm-rows{overflow:hidden;border:1px solid #efe5dd;border-radius:16px;background:#fff}
+ .pfm-rows a{display:grid;grid-template-columns:40px minmax(0,1fr) 20px;align-items:center;gap:12px;min-height:60px;padding:8px 12px 8px 10px;color:var(--mt)!important}
+ .pfm-rows a+a{border-top:1px solid #f0e8e1}
+ .pfm-ri{display:grid;place-items:center;width:40px;height:40px;border-radius:12px}
+ .pfm-ri.t-orange{background:#ffeedd;color:#f26a10}.pfm-ri.t-amber{background:#fff3d6;color:#f59e0b}.pfm-ri.t-pink{background:#ffe3e8;color:#e5285c}
+ .pfm-rt{display:grid;gap:1px;min-width:0}
+ .pfm-rt small{color:var(--tx);font-size:13px;font-weight:600}
+ .pfm-rt strong{overflow:hidden;color:var(--nv);font-size:15px;font-weight:800;white-space:nowrap;text-overflow:ellipsis}
+ .pfm-rt em{color:var(--mt);font-size:14px;font-weight:600}
+
+ /* Akses cepat */
+ .pfm-qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .pfm-qgrid a{display:grid;justify-items:center;align-content:center;gap:6px;min-width:0;min-height:96px;padding:12px 2px;border-radius:16px;color:var(--nv)!important;text-align:center}
+ .pfm-qgrid span svg{width:28px;height:28px}
+ .pfm-qgrid strong{font-size:clamp(11px,3.2vw,13px);font-weight:800;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:manual}
+ .pfm-qgrid .t-green{background:linear-gradient(160deg,#effbf0,#dcf3df);color:#149247}.pfm-qgrid .t-green span{color:#149247}
+ .pfm-qgrid .t-orange{background:linear-gradient(160deg,#fff6ee,#ffe9d6)}.pfm-qgrid .t-orange span{color:#f26a10}
+ .pfm-qgrid .t-blue{background:linear-gradient(160deg,#eef5ff,#dceaff)}.pfm-qgrid .t-blue span{color:#1f62e0}
+ .pfm-qgrid .t-purple{background:linear-gradient(160deg,#f6f0ff,#ebe0ff)}.pfm-qgrid .t-purple span{color:#7c3aed}
+
+ .pfm :is(a,button,label):focus-visible{outline:3px solid #2364d2;outline-offset:2px}
+}
+/* HP sempit (<380px): tombol Edit Profil turun ke bawah nama */
+@media(max-width:379px){
+ body.portal-body .pfy-page.mos-page .pfy-content{padding:0 10px!important}
+ .pfm-id{grid-template-columns:auto minmax(0,1fr)}
+ .pfm-edit{grid-column:2;justify-self:start;padding:7px 12px;font-size:13px}
+ .pfm-stats{gap:6px;padding:8px}
+ .pfm-stats span{width:32px;height:32px}
+}
+/* HP sangat sempit (<360px): akses cepat 2 kolom */
+@media(max-width:359px){
+ .pfm-qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pfm-qgrid a{min-height:80px}
+}

@@ -21,20 +21,25 @@ $I=array(
 $months=array(1=>'Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des');
 $date_label=function($value)use($months){$time=strtotime($value);return date('d',$time).' '.$months[(int)date('n',$time)].' '.date('Y',$time);};
 $rt=trim(($settings['brand_label']??'RT 009/008').' '.($settings['brand_subtitle']??'Suka Mulya IV'));
-$hero=trim((string)($settings['gallery_page_image']??''))?:'assets/mockup/gallery-hero-v2.png';
+$hero=trim((string)($settings['gallery_page_image']??''))?:'assets/mockup/gallery-hero-v2.webp';
 $is_citizen=(bool)$this->session->userdata('citizen_id');
 $qs=function($cat)use($query){$p=array();if($cat!=='')$p[]='kategori='.$cat;if($query!=='')$p[]='q='.rawurlencode($query);return site_url('galeri').($p?'?'.implode('&',$p):'');};
 ?>
 <link rel="stylesheet" href="<?= base_url('assets/citizen-red.css') ?>?v=<?= filemtime(FCPATH.'assets/citizen-red.css') ?>">
-<main class="gallery-page anx-page glx-page crd-page">
+<link rel="stylesheet" href="<?= base_url('assets/mobile-warm.css') ?>?v=<?= filemtime(FCPATH.'assets/mobile-warm.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/mobile-warm-pages.css') ?>?v=<?= filemtime(FCPATH.'assets/mobile-warm-pages.css') ?>">
+<main class="gallery-page anx-page glx-page crd-page mw-page">
+ <header class="mw-header mw-only"><?php $this->load->view('site/mobile_brand_header',array('settings'=>$settings)); ?></header>
+ <section class="glm-hero mw-only" aria-labelledby="glm-title"><img class="glm-scene" src="<?= base_url('assets/img/gallery/glx-scene.webp') ?>" alt=""><div class="glm-copy"><span class="glm-icon"><?= $ic($I['image'],34) ?></span><i class="glm-rule" aria-hidden="true"></i><h1 id="glm-title">Galeri<br>Kegiatan</h1></div></section>
  <section class="anx-hero">
+  <?php $this->load->view('site/mobile_wave'); ?>
   <span class="anx-hero-art" aria-hidden="true"><img src="<?= base_url(html_escape($hero)) ?>" alt=""></span>
   <svg class="anx-hero-wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V40C220 96 420 110 700 84S1260 30 1600 70v50Z" fill="#fff"/><path d="M0 52C230 104 430 116 700 92S1260 40 1600 80v10C1260 52 980 102 700 104S220 112 0 66Z" fill="#d9002c"/><path d="M0 0v34C120 70 220 84 320 82 200 66 90 36 0 0Z" fill="#e3062f" opacity=".85"/></svg>
   <div class="anx-wrap anx-hero-copy">
-   <a class="anx-back" href="<?= site_url($is_citizen?'warga':'') ?>"><?= $ic($I['back'],20) ?>Kembali</a>
+   <a class="anx-back app-back" href="<?= site_url($is_citizen?'warga':'') ?>"><?= $ic($I['back'],20) ?>Kembali</a>
    <span class="anx-eyebrow">KABAR LINGKUNGAN</span>
    <h1 class="glx-title">Galeri <b>Kegiatan</b></h1>
-   <p>Dokumentasi berbagai kegiatan dan momen<br><?= html_escape($rt) ?>.</p>
+   <p>Dokumentasi berbagai kegiatan dan momen <br><?=html_escape($rt) ?>.</p>
   </div>
  </section>
  <section class="anx-wrap anx-content">
@@ -43,12 +48,12 @@ $qs=function($cat)use($query){$p=array();if($cat!=='')$p[]='kategori='.$cat;if($
    <label class="anx-search"><?= $ic($I['search'],22) ?><input type="search" name="q" value="<?= html_escape($query) ?>" placeholder="Cari foto kegiatan..." aria-label="Cari foto"><button type="submit">Cari</button></label>
    <nav class="anx-filters" aria-label="Filter galeri">
     <a class="<?= $category===''?'active':'' ?>" href="<?= $qs('') ?>"><?= $ic($I['all'],18) ?>Semua</a>
-    <?php foreach($labels as $key=>$label): ?><a class="<?= $category===$key?'active':'' ?>" href="<?= $qs($key) ?>"><?= $ic($I[$key],18) ?><?= $label ?></a><?php endforeach; ?>
+    <?php foreach($labels as $key=>$label): ?><a class="f-<?= $key ?><?= $category===$key?' active':'' ?>" href="<?= $qs($key) ?>"><?= $ic($I[$key],18) ?><?= $label ?></a><?php endforeach; ?>
    </nav>
   </form>
   <?php if($items): ?><div class="anx-grid glx-grid">
    <?php foreach($items as $item): $cat=isset($labels[$item['category']])?$item['category']:'lainnya'; ?>
-   <article class="anx-card gallery-public-card">
+   <article class="anx-card gallery-public-card is-<?= $cat ?>">
     <button class="anx-image gallery-photo-button" type="button" data-image="<?= base_url(html_escape($item['image'])) ?>" data-title="<?= html_escape($item['title']) ?>"><img src="<?= base_url(html_escape($item['image'])) ?>" alt="<?= html_escape($item['title']) ?>" loading="lazy"><b class="anx-cat glx-cat is-<?= $cat ?>"><?= $ic($I[$cat],16) ?><?= $labels[$cat] ?></b></button>
     <div class="anx-body"><time datetime="<?= html_escape(substr($item['created_at'],0,10)) ?>"><?= $ic($I['cal'],16) ?><?= $date_label($item['created_at']) ?></time><h2><?= html_escape($item['title']) ?></h2><p><?= html_escape(mb_strimwidth(trim(preg_replace('/\s+/u',' ',strip_tags($item['body']))),0,150,'…')) ?></p><button class="anx-more gallery-open" type="button">Lihat Foto <?= $ic($I['arrow'],16) ?></button></div>
    </article>

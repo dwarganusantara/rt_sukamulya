@@ -1,0 +1,30 @@
+/* Kulit HP krem-oranye bersama (<=600px), dipakai halaman bertanda .mos-page (Program Kerja, Profil Saya).
+   Mengubah header merah portal warga (.dwh) jadi krem + sapuan oranye dengan emblem DWN, dan hiasan bawah jadi hijau-oranye.
+   Desktop/tablet tidak berubah. Dibuat 18 Des 2026. */
+@media(max-width:600px){
+ body.portal-body:has(.mos-page){background:#fdf8f4!important}
+ /* ---- Header: krem dengan sapuan oranye, emblem + "Digital Warga / Nusantara" ---- */
+ body:has(.mos-page) .dwh{color:var(--nv,#0d1b3e)!important;box-shadow:none!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M120 100C200 97 240 74 262 46 284 18 320 0 400 0v100z' fill='%23ffb25c'/%3E%3Cpath d='M150 100C225 95 262 72 284 46 304 22 336 6 400 4v96z' fill='%23f7840f'/%3E%3C/svg%3E") right bottom/100% 100% no-repeat,linear-gradient(180deg,#fffdfb,#fff6ee)!important;border-radius:0 0 30px 0;overflow:hidden}
+ body:has(.mos-page) .dwh:before{content:"";position:absolute;left:0;top:0;width:90px;height:60px;background:url('mockup/home-mobile-leaves.webp') left top/contain no-repeat;opacity:.9;pointer-events:none}
+ body:has(.mos-page) .dwh-ribbon{display:none!important}
+ body:has(.mos-page) .dwh-top{position:relative;padding:14px 14px 16px!important;gap:8px}
+ body:has(.mos-page) .dwh-brand{gap:8px;min-width:0;color:var(--nv,#0d1b3e)!important}
+ body:has(.mos-page) .dwh-brand .dwh-logo{width:50px!important;height:50px!important}
+ body:has(.mos-page) .dwh-brand .dwh-logo img{filter:drop-shadow(0 2px 3px #00000026)!important}
+ body:has(.mos-page) .dwh-brand>span{display:flex!important;flex-direction:column;align-items:flex-start;gap:0;line-height:1.05}
+ body:has(.mos-page) .dwh-brand b{display:block;font-size:clamp(16px,4.9vw,20px)!important;font-weight:900;color:#1d7a32!important;text-shadow:none!important;white-space:nowrap}
+ body:has(.mos-page) .dwh-brand b+b{color:#f26a10!important}
+ body:has(.mos-page) .dwh-bell{color:#fff!important;background:none!important;filter:drop-shadow(0 2px 3px #a8400a59)}
+ body:has(.mos-page) .dwh-bell svg{width:32px!important;height:32px!important;stroke:#fff!important;color:#fff!important;opacity:1!important}
+ body:has(.mos-page) .dwh-bell b{background:#e3172f!important;color:#fff!important;box-shadow:0 0 0 2px #fff}
+ body:has(.mos-page) .dwh-user summary>img{border:3px solid #fff!important;box-shadow:0 4px 10px #b2450f40}
+ body:has(.mos-page) .dwh-burger{background:#ffffff40!important;color:#fff!important}
+
+ /* ---- Hiasan bawah: siluet rumah krem + gelombang hijau-oranye ---- */
+ body .mos-page .crd-deco-town g{fill:#fbd7b0}
+ body .mos-page .crd-deco-wave path:nth-child(1){fill:#f7941d}
+ body .mos-page .crd-deco-wave path:nth-child(2){fill:#fff;opacity:.95}
+ body .mos-page .crd-deco-wave path:nth-child(3){fill:#62b832}
+}
+/* 18 Des 2026: hiasan bawah (siluet rumah + gelombang) tidak dipakai di HP. */
+@media(max-width:767px){body .crd-deco{display:none!important}}

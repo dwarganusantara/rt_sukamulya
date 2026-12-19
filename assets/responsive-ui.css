@@ -246,3 +246,19 @@
 
 /* Warga login di HP: hanya 4 menu utama — menu ☰ header merah (daftar menu lengkap) disembunyikan; desktop tetap. */
 @media (max-width:600px){.dwh:has(.dwh-user) :is(.dwh-burger,.dwh-nav){display:none!important}}
+
+/* 19 Des 2026: di HP, header cukup logo + "RT Digital" — badge "RT 009/008" dan subjudul "Digital Warga Nusantara" disembunyikan. Desktop tetap. */
+@media (max-width:767px){
+ .mw-brand-tx>:is(.mw-pill,span),
+ .site-header .brand small,
+ .dwh-brand small,
+ .ad-brand>span>:is(strong,small){display:none!important}
+}
+
+/* 19 Des 2026: semua tombol navigasi "Kembali" disembunyikan di HP (permintaan pengguna).
+   Tombol Kembali antar-langkah di dalam form (mis. data-prev) dan tautan di halaman 404 tidak terkena. */
+@media(max-width:600px){
+ html body a.app-back.app-back.app-back,html body a.ckm-back.ckm-back{display:none!important}
+}
+/* Header .cdx-top kosong di HP setelah tombol Kembali disembunyikan (breadcrumb & ikon sudah tersembunyi di HP) */
+@media(max-width:600px){html body .cdx-top.cdx-top{display:none!important}}

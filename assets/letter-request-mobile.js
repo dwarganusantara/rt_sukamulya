@@ -55,7 +55,11 @@
   form.addEventListener('change', e => { if (e.target.name === 'data_source') syncSource(); });
 
   /* ---- Ringkasan data KK + "Ubah jika perlu" ---- */
-  const refreshSum = () => $$('[data-sum]').forEach(dd => { const f = form.elements[dd.dataset.sum]; dd.textContent = (f && f.value.trim()) || '—'; });
+  const refreshSum = () => {
+    $$('[data-sum]').forEach(dd => { const f = form.elements[dd.dataset.sum]; dd.textContent = (f && f.value.trim()) || '—'; });
+    // Ringkasan KK baru ditampilkan setelah anggota keluarga dipilih (desain 18 Des 2026).
+    main.classList.toggle('lrqx-has-person', !!form.elements.applicant_name?.value.trim());
+  };
   form.addEventListener('input', refreshSum); form.addEventListener('change', refreshSum);
   const memberValue = $('#lrq-member-value');
   if (memberValue) new MutationObserver(() => setTimeout(refreshSum, 0)).observe(memberValue, { childList: true, characterData: true, subtree: true });
@@ -80,13 +84,22 @@
 
   /* ---- Keperluan surat (chip -> isi kolom keperluan asli) ---- */
   const purpose = form.elements.purpose;
-  const syncPurpose = () => $$('[data-lrqm-purpose]').forEach(b => b.setAttribute('aria-pressed', String(!!b.dataset.lrqmPurpose && b.dataset.lrqmPurpose === purpose.value.trim())));
+  // Chip "Lainnya" (nilai kosong) membuka kolom keperluan untuk diketik sendiri (desain 18 Des 2026 #3).
+  const chipValues = $$('[data-lrqm-purpose]').map(b => b.dataset.lrqmPurpose).filter(Boolean);
+  let purposeOther = !!purpose?.value.trim() && !chipValues.includes(purpose.value.trim());
+  const syncPurpose = () => {
+    main.classList.toggle('lrqy-other', purposeOther);
+    $$('[data-lrqm-purpose]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lrqmPurpose ? (!purposeOther && b.dataset.lrqmPurpose === purpose.value.trim()) : purposeOther)));
+  };
   $$('[data-lrqm-purpose]').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.lrqmPurpose) { purpose.value = b.dataset.lrqmPurpose; fire(purpose, 'input'); fire(purpose, 'change'); }
-    else { purpose.value = ''; fire(purpose, 'input'); purpose.focus(); }
+    if (b.dataset.lrqmPurpose) { purposeOther = false; purpose.value = b.dataset.lrqmPurpose; fire(purpose, 'input'); fire(purpose, 'change'); }
+    else { purposeOther = true; if (chipValues.includes(purpose.value.trim())) { purpose.value = ''; fire(purpose, 'input'); } syncPurpose(); purpose.focus(); }
     syncPurpose();
   }));
   purpose?.addEventListener('input', syncPurpose);
+  const purposeCount = $('#lrqx-purpose-count');
+  const syncCount = () => { if (purposeCount && purpose) purposeCount.textContent = `${purpose.value.length}/${purpose.maxLength > 0 ? purpose.maxLength : 255}`; };
+  purpose?.addEventListener('input', syncCount); purpose?.addEventListener('change', syncCount); syncCount();
 
   /* ---- Tambah keterangan (sakelar) ---- */
   const descOn = $('#lrqm-desc-on');
@@ -99,7 +112,43 @@
   $('#lrqm-preview-close')?.addEventListener('click', closePreview);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePreview(); });
 
-  syncSource(); syncType(); syncPurpose(); syncDesc(); refreshSum(); syncSteps();
+  /* ---- Tab Data Pemohon / Data Surat / Preview (desain 18 Des 2026 #3) ---- */
+  const setTab = name => {
+    main.dataset.lrqyTab = name;
+    $$('[data-lrqy-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.lrqyTab === name)));
+  };
+  $$('[data-lrqy-tab]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.lrqyTab === 'preview') { $('#lrqm-preview-open')?.click(); return; }
+    setTab(b.dataset.lrqyTab);
+  }));
+  // Kesalahan validasi di tab yang tidak aktif: pindah ke tab tersebut agar kolomnya terlihat.
+  const tabOf = el => el?.closest('#lrqm-c-extra,.lrqx-date') ? 'surat' : 'pemohon';
+  new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => {
+    if (n.nodeType === 1 && n.classList.contains('lrq-err') && n.closest('[data-step="1"]')) setTab(tabOf(n));
+  }))).observe(form, { childList: true, subtree: true });
+  setTab('pemohon');
+
+  /* ---- Status "Data siap diajukan" ---- */
+  const readyBox = $('#lrqy-ready'), readyText = $('#lrqy-ready-text');
+  const syncReady = () => {
+    if (!readyBox) return;
+    const step = form.querySelector('[data-step="1"]');
+    const missing = [...step.querySelectorAll('input,select,textarea')].filter(f => f.name && f.required && !f.closest('[hidden]') && !String(f.value).trim()).length;
+    const kk = $('#lrq-kk');
+    const needMember = kk && !kk.hidden && !$('#lrq-member-list [aria-selected="true"]');
+    const ok = !missing && !needMember;
+    readyBox.classList.toggle('is-pending', !ok);
+    readyText.textContent = ok ? 'Data siap diajukan' : (needMember ? 'Pilih anggota keluarga dulu' : 'Lengkapi data bertanda *');
+  };
+  form.addEventListener('input', syncReady); form.addEventListener('change', syncReady);
+  const memberList = $('#lrq-member-list');
+  if (memberList) new MutationObserver(() => setTimeout(syncReady, 0)).observe(memberList, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+
+  /* ---- Nama file lampiran pada baris "Lampiran" ---- */
+  const attachName = $('#lrqy-attach-name');
+  form.elements.attachment?.addEventListener('change', e => { if (attachName) attachName.textContent = e.target.files[0] ? e.target.files[0].name : ''; });
+
+  syncSource(); syncType(); syncPurpose(); syncDesc(); refreshSum(); syncSteps(); syncReady();
   // Draft / kiriman ulang dengan keterangan terisi: tampilkan isiannya.
   if (form.elements.description?.value.trim() && descOn) { descOn.checked = true; syncDesc(); }
 })();

@@ -109,3 +109,9 @@ body.lw4{font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;color:
  .lw4-panel{padding:18px 14px 0}.lw4-head h1{font-size:26px}.lw4-mdeco{width:calc(100% + 28px);margin:10px -14px 0}
  .lw4-options label,.lw4-options a{font-size:13.5px}
 }
+/* Logo mobile 2026-12-18: emblem transparan tanpa kotak putih */
+@media(max-width:560px){.lw4-mlogo{background:none;box-shadow:none;border-radius:0}.lw4-mlogo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #00000029)}}
+/* 18 Des 2026: hiasan rumah + gelombang bawah tidak dipakai di HP. */
+@media(max-width:767px){body .lw4-mdeco{display:none!important}}
+/* 19 Des 2026: badge "RT 009/008" + subjudul tidak ditampilkan di HP. */
+@media(max-width:767px){.lw4-mtx>:is(em,small){display:none!important}}

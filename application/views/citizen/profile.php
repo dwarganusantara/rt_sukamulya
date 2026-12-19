@@ -38,12 +38,54 @@ $shortcuts=array(
 );
 ?>
 <link rel="stylesheet" href="<?= base_url('assets/citizen-red.css') ?>?v=<?= filemtime(FCPATH.'assets/citizen-red.css') ?>">
-<main class="pfx-page pfy-page crd-page">
- <section class="pfy-hero"><img src="<?= base_url('assets/mockup/profile-hero-v2.png') ?>" alt=""><div class="pfx-wrap"><nav class="pfx-crumb" aria-label="Breadcrumb"><a href="<?= site_url('warga') ?>"><?= $svg('M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',14) ?>Beranda</a><i>›</i><b>Profil Saya</b></nav><h1>Profil <b>Saya</b></h1><p>Informasi akun warga yang tersimpan di portal.</p></div></section>
+<link rel="stylesheet" href="<?= base_url('assets/mobile-orange-shell.css') ?>?v=<?= filemtime(FCPATH.'assets/mobile-orange-shell.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/citizen-profile-mobile.css') ?>?v=<?= filemtime(FCPATH.'assets/citizen-profile-mobile.css') ?>">
+<?php
+/* ---- Versi HP (<=600px), mockup 18 Des 2026. Tabel/kolom desktop di bawah disembunyikan di HP. ---- */
+$pfm_name=mb_convert_case($fullName,MB_CASE_TITLE,'UTF-8');
+$pfm_stats=array(
+ array('doc','orange','Surat Saya',$profile_counts['requests'],'warga/riwayat'),
+ array('wallet','blue','Iuran Saya',$profile_counts['paid_dues'],'warga/iuran'),
+ array('calendar','green','Agenda',$profile_counts['agendas'],'agenda'),
+ array('image','purple','Galeri',$profile_counts['gallery'],'galeri'),
+);
+$pfm_rows=array(
+ array('user','orange','Nama Lengkap',$pfm_name),
+ array('phone','amber','Nomor HP',$citizen['phone']??''),
+ array('mail','pink','Email',$citizen['email']??''),
+);
+$pfm_quick=array(
+ array('users','green','Data Keluarga (KK)','warga/keluarga'),
+ array('doc','orange','Ajukan Surat','warga/layanan'),
+ array('wallet','blue','Lihat Iuran','warga/iuran'),
+ array('gear','purple','Pengaturan Akun','warga/password'),
+);
+$pfm_check='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$pfm_chev='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+?>
+<main class="pfx-page pfy-page crd-page mos-page">
+ <section class="pfy-hero"><img src="<?= base_url('assets/mockup/profile-hero-v2.webp') ?>" alt=""><div class="pfx-wrap"><nav class="pfx-crumb" aria-label="Breadcrumb"><a href="<?= site_url('warga') ?>"><?= $svg('M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',14) ?>Beranda</a><i>›</i><b>Profil Saya</b></nav><h1>Profil <b>Saya</b></h1><p>Informasi akun warga yang tersimpan di portal.</p></div></section>
  <div class="pfx-wrap pfy-content">
   <?php if($this->session->flashdata('profile_notice')): ?><div class="portal-success pfx-feedback"><?= html_escape($this->session->flashdata('profile_notice')) ?></div><?php endif; ?>
   <?php if($this->session->flashdata('profile_error')): ?><div class="error pfx-feedback"><?= html_escape($this->session->flashdata('profile_error')) ?></div><?php endif; ?>
   <p class="error pfx-feedback" id="pfx-photo-error" role="alert" hidden></p>
+  <section class="pfm" aria-label="Profil saya">
+   <nav class="pfm-crumb" aria-label="Breadcrumb"><a href="<?= site_url('warga') ?>"><?= $svg('M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',22) ?>Beranda</a><i aria-hidden="true">›</i><b>Profil Saya</b></nav>
+   <div class="pfm-hero"><div><h1>Profil <b>Saya</b></h1><p>Informasi akun warga yang tersimpan di portal.</p></div><img src="<?= base_url('assets/img/profile/mw-profile-houses.webp') ?>" alt="" aria-hidden="true" width="394" height="165"></div>
+   <div class="pfm-card pfm-id">
+    <div class="pfm-avatar"><img src="<?= $profilePhotoUrl ?>" alt="Foto profil <?= html_escape($name) ?>"><label for="pfx-photo" role="button" tabindex="0" aria-label="Ganti foto profil"><?= $svg($p['camera'],18) ?></label></div>
+    <div class="pfm-id-tx"><h2><?= html_escape($pfm_name) ?></h2><span class="pfm-active"><?= $pfm_check ?>Warga Aktif</span>
+     <?php if(!empty($has_profile_photo)): ?><form method="post" action="<?= site_url('warga/profil') ?>" onsubmit="return confirm('Hapus foto profil dan kembali ke avatar bawaan?')"><?= $csrf ?><input type="hidden" name="profile_action" value="delete"><button class="pfm-remove" type="submit">Hapus foto</button></form><?php endif; ?></div>
+    <a class="pfm-edit" href="<?= site_url('warga/edit-profil') ?>"><?= $svg($p['pencil'],18) ?>Edit Profil</a>
+   </div>
+   <nav class="pfm-card pfm-stats" aria-label="Ringkasan akun"><?php foreach($pfm_stats as $s): ?><a class="t-<?= $s[1] ?>" href="<?= site_url($s[4]) ?>"><span><?= $svg($p[$s[0]],22) ?></span><strong><?= $s[2] ?></strong><b><?= (int)$s[3] ?></b></a><?php endforeach; ?></nav>
+   <section class="pfm-card pfm-info" aria-labelledby="pfm-info-h"><h2 class="pfm-h" id="pfm-info-h"><span class="t-red"><?= $svg($p['user'],22) ?></span>Informasi Akun</h2>
+    <div class="pfm-rows"><?php foreach($pfm_rows as $r): ?><a href="<?= site_url('warga/edit-profil') ?>"><span class="pfm-ri t-<?= $r[1] ?>"><?= $svg($p[$r[0]],20) ?></span><span class="pfm-rt"><small><?= $r[2] ?></small><?php if($r[3]!==''): ?><strong><?= html_escape($r[3]) ?></strong><?php else: ?><em>Belum dilengkapi</em><?php endif; ?></span><?= $pfm_chev ?></a><?php endforeach; ?></div>
+   </section>
+   <section class="pfm-card pfm-quick" aria-labelledby="pfm-quick-h"><h2 class="pfm-h" id="pfm-quick-h"><span class="t-red"><?= $svg($p['grid'],20) ?></span>Akses Cepat</h2>
+    <nav class="pfm-qgrid" aria-label="Akses cepat"><?php foreach($pfm_quick as $q): ?><a class="t-<?= $q[1] ?>" href="<?= site_url($q[3]) ?>"><span><?= $svg($p[$q[0]],26,$q[0]!=='gear') ?></span><strong><?= $q[2] ?></strong></a><?php endforeach; ?></nav>
+   </section>
+  </section>
   <section class="pfy-stats" aria-label="Ringkasan akun"><?php foreach($stats as $s): ?><a class="<?= $s[5] ?>" href="<?= site_url($s[4]) ?>"><span><?= $svg($p[$s[0]],28) ?></span><div><strong><?= $s[2] ?></strong><b><?= (int)$s[1] ?></b><small><?= $s[3] ?></small></div><i><?= $svg($p['arrow'],17,FALSE) ?></i></a><?php endforeach; ?></section>
   <div class="pfy-columns">
    <section class="pfx-card">
@@ -67,6 +109,8 @@ $shortcuts=array(
 <script>
 (function(){
  var input=document.getElementById('pfx-photo'),form=document.getElementById('pfx-photo-form'),preview=document.getElementById('pfx-photo-preview'),label=document.getElementById('pfx-photo-label'),error=document.getElementById('pfx-photo-error');
+ var cam=document.querySelector('.pfm-avatar label');
+ if(cam)cam.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}});
  input.addEventListener('change',function(){
   var file=input.files[0];error.hidden=true;
   if(!file)return;

@@ -1,0 +1,42 @@
+/* Mutasi Data Keluarga — HP ringkas & proporsional (19 Des 2026).
+   Lapisan terakhir di atas citizen-mutation-mobile.css: judul tidak terpotong, gambar keluarga lebih kecil,
+   kartu jenis mutasi & riwayat lebih rapat. Desktop tidak berubah. */
+@media(max-width:600px){
+ body.portal-body .mtx-page .cdx-wrap{padding:12px 12px 0!important}
+
+ /* Judul: teks dapat ruang cukup, gambar keluarga di kanan */
+ body.portal-body .mtx-page .mtx-hero.cdx-hero{min-height:136px!important;margin:0 0 10px!important;padding:16px 38% 16px 14px!important;grid-template-columns:50px minmax(0,1fr)!important;gap:12px!important;border-radius:20px!important}
+ body.portal-body .mtx-page .mtx-hero .cdx-hero-icon{width:50px!important;height:50px!important;border-radius:15px!important;align-self:start;margin-top:2px}
+ body.portal-body .mtx-page .mtx-hero .cdx-hero-icon .off-svg{width:28px;height:28px}
+ body.portal-body .mtx-page .mtx-hero h1{margin:0 0 5px!important;font-size:clamp(19px,5.6vw,23px)!important;line-height:1.1!important;white-space:nowrap}
+ body.portal-body .mtx-page .mtx-hero p{font-size:11.5px!important;line-height:1.38!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+ body.portal-body .mtx-page .mtx-hero>img{right:-6%!important;width:44%!important;height:100%!important;object-fit:cover!important;object-position:40% 18%!important;opacity:1!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%)!important;mask-image:linear-gradient(90deg,transparent,#000 26%)!important}
+
+ /* Jenis mutasi: 92px -> 62px per kartu */
+ body.portal-body .mtx-page .mtx-submit{padding:9px!important;margin-bottom:10px!important}
+ body.portal-body .mtx-page .mtx-types{gap:7px!important}
+ body.portal-body .mtx-page .mtx-type{min-height:62px!important;padding:8px 10px!important;grid-template-columns:40px minmax(0,1fr) 30px!important;gap:10px!important;border-radius:15px!important}
+ body.portal-body .mtx-page .mtx-type-icon{width:40px;height:40px}
+ body.portal-body .mtx-page .mtx-type-icon .off-svg{width:32px;height:32px}
+ body.portal-body .mtx-page .mtx-type-icon i{width:17px;height:17px;font-size:14px}
+ body.portal-body .mtx-page .mtx-type-copy strong{font-size:14px!important}
+ body.portal-body .mtx-page .mtx-type-copy small{margin-top:2px;font-size:11px!important}
+ body.portal-body .mtx-page .mtx-type-arrow{width:30px;height:30px}
+ body.portal-body .mtx-page .mtx-type-arrow .off-svg{width:16px;height:16px}
+
+ /* Riwayat */
+ body.portal-body .mtx-page .mtx-history{padding:12px!important}
+ body.portal-body .mtx-page .mtx-history .cdx-head{grid-template-columns:40px minmax(0,1fr)!important;gap:4px 10px!important}
+ body.portal-body .mtx-page .mtx-history .cdx-head>span{width:40px!important;height:40px!important;border-radius:12px!important}
+ body.portal-body .mtx-page .mtx-history .cdx-head h2{font-size:16px!important}
+ body.portal-body .mtx-page .mtx-history .cdx-head p{font-size:11px!important}
+ body.portal-body .mtx-page .mtx-history-link{min-height:40px!important;margin-top:8px!important;font-size:13.5px!important}
+ body.portal-body .mtx-page .mtx-history .cdx-scroll{margin-top:8px!important}
+ body.portal-body .mtx-page .mtx-history td.ops-empty{padding:10px 6px!important;font-size:12.5px!important}
+ body.portal-body .mtx-page .mtx-history td.ops-empty span{width:30px;height:36px}
+ body.portal-body .mtx-page .mtx-history td.ops-empty .off-svg{width:26px;height:26px}
+}
+@media(max-width:350px){
+ body.portal-body .mtx-page .mtx-hero.cdx-hero{padding-right:34%!important}
+ body.portal-body .mtx-page .mtx-hero h1{font-size:18px!important}
+}

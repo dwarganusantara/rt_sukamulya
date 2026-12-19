@@ -14,7 +14,7 @@ $pgm_ticket = function ($it) use ($labels, $tones, $pgm_tone) {
 $pgm_cat_icon = function_exists('official_svg') ? official_svg('grid') : '';
 ?>
 <section class="pgm mw-only" aria-labelledby="pgm-title">
- <div class="pgm-title"><span class="pgm-title-ic" aria-hidden="true"><?= official_svg('megaphone') ?></span><div><h1 id="pgm-title">Pengaduan &amp; Aspirasi</h1><p>Laporkan masalah di lingkungan</p></div><img src="<?= base_url('assets/img/letters/mw-req-scene.png') ?>" alt="" aria-hidden="true"></div>
+ <div class="pgm-title"><span class="pgm-title-ic" aria-hidden="true"><?= official_svg('megaphone') ?></span><div><h1 id="pgm-title">Pengaduan &amp; Aspirasi</h1><p>Laporkan masalah di lingkungan</p></div><img src="<?= base_url('assets/img/letters/mw-req-scene.webp') ?>" alt="" aria-hidden="true"></div>
  <div class="pgm-tabs" role="tablist" aria-label="Pengaduan">
   <button type="button" role="tab" data-pgm-tab="ringkasan" aria-selected="false"><?= official_svg('chart') ?>Ringkasan</button>
   <button type="button" role="tab" data-pgm-tab="tiket" aria-selected="false"><?= official_svg('list') ?>Tiket Saya</button>

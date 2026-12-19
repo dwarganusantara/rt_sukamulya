@@ -8,9 +8,9 @@ $this->load->helper('official_icons');
 $site=$settings['site_name']??'RT Digital Warga Nusantara';
 $rt_label=trim((string)($settings['brand_label']??'RT 009/008'));
 $rt_area=trim((string)($settings['brand_subtitle']??'Suka Mulya IV'));
-$logo=$settings['logo']??'assets/mockup/logo.png';
+$logo='assets/mockup/logo.webp';
 $bg=trim((string)($settings['citizen_login_page_image']??''));
-if($bg===''||$bg==='assets/mockup/citizen-login-bg.jpg'||!is_file(FCPATH.$bg))$bg='assets/mockup/login-neighborhood.png';
+if($bg===''||$bg==='assets/mockup/citizen-login-bg.webp'||!is_file(FCPATH.$bg))$bg='assets/mockup/login-neighborhood.webp';
 $words=preg_split('/\s+/',mb_strtoupper($site));$half=(int)ceil(count($words)/2);
 $line1=implode(' ',array_slice($words,0,$half));$line2=implode(' ',array_slice($words,$half));
 ?><!doctype html>
@@ -30,7 +30,7 @@ $line1=implode(' ',array_slice($words,0,$half));$line2=implode(' ',array_slice($
   </a>
   <section class="lw4-card" aria-labelledby="lw4-title">
    <?php /* Identitas versi HP (kartu kaca): logo, nama aplikasi, pil RT, subjudul. Desktop memakai .lw4-brand di atas. */ ?>
-   <a class="lw4-mbrand" href="<?= site_url() ?>"><span class="lw4-mlogo"><img src="<?= base_url(html_escape($logo)) ?>" alt=""></span><span class="lw4-mtx"><b>RT/RW Digital</b><em><?= html_escape($rt_label) ?></em><small><?= html_escape($rt_area) ?></small></span></a>
+   <a class="lw4-mbrand" href="<?= site_url() ?>"><span class="lw4-mlogo"><img src="<?= base_url('assets/mockup/logo.webp') ?>" alt="Logo RT"></span><span class="lw4-mtx"><b>RT Digital</b><em><?= html_escape($rt_label) ?></em><small><?= html_escape($rt_area) ?></small></span></a>
    <div class="lw4-panel">
    <header class="lw4-head">
     <div><h1 id="lw4-title">Masuk ke <span>Portal Warga<svg class="lw4-spark" viewBox="0 0 30 22" aria-hidden="true"><path d="M8 10 4 2M15 9l2-8M20 14l8-3"/></svg></span></h1>

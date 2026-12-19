@@ -46,7 +46,8 @@
  .fkm-hero>div{position:relative;z-index:1}
  .fkm-hero h1{margin:0;padding-bottom:16px;font-size:34px;line-height:1.05;color:#2b1a12}
  .fkm-h1-accent{display:block;color:#f05a14;white-space:nowrap}
- .fkm-h1-tail,.fkm-hero p{display:none}
+ .fkm-h1-tail{display:none}
+ .fkm-hero p{display:block;max-width:49%;margin-top:12px;color:#40506a;font-size:13px;line-height:1.35;font-weight:600}
  .fkm-hero h1:after{width:84px;height:5px;background:#f05a14}
  .fkm-art{display:none}
  .fkm-art-mw{display:block;position:absolute;right:-6px;top:0;width:52%;height:auto;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
@@ -58,7 +59,7 @@
  .fkm-actions .is-primary svg{color:#fff}
  /* Kartu KK */
  .fkm-card{position:relative;padding:16px 14px 18px;border:1px solid #fff;border-radius:24px;background:#fffaf6;box-shadow:0 10px 24px #c2551a17;overflow:hidden}
- .fkm-card:before,.fkm-card:after{content:"";position:absolute;bottom:0;width:58px;height:30px;background:url("mockup/mobile-card-leaf.png") center/contain no-repeat;pointer-events:none}
+ .fkm-card:before,.fkm-card:after{content:"";position:absolute;bottom:0;width:58px;height:30px;background:url("mockup/mobile-card-leaf.webp") center/contain no-repeat;pointer-events:none}
  .fkm-card:before{left:0;transform:scaleX(-1)}.fkm-card:after{right:0}
  .fkm-card h2{color:#2b1a12;font-size:22px}
  .fkm-card h2>span{width:40px;height:40px;background:linear-gradient(135deg,#ff6b7d,#e8213b)}
@@ -81,7 +82,7 @@
  .fkm-shortcuts>a,.fkm-shortcuts>button{--tone:#f97316;min-height:0;padding:8px 10px 12px;border:1px solid #fff!important;border-radius:20px;background:linear-gradient(170deg,#fffaf3,#fdeedd)!important;box-shadow:0 8px 18px #c2551a14;overflow:hidden}
  .fkm-shortcuts>.tone-blue{--tone:#2196f3;background:linear-gradient(170deg,#f6faff,#e7f1fd)!important}
  .fkm-shortcuts>.tone-purple{--tone:#8b3ff0;background:linear-gradient(170deg,#fbf8ff,#efe6fc)!important}
- .fkm-shortcuts>a:after,.fkm-shortcuts>button:after{content:"";position:absolute;left:0;bottom:0;width:46px;height:24px;background:url("mockup/mobile-card-leaf.png") center/contain no-repeat;transform:scaleX(-1);pointer-events:none}
+ .fkm-shortcuts>a:after,.fkm-shortcuts>button:after{content:"";position:absolute;left:0;bottom:0;width:46px;height:24px;background:url("mockup/mobile-card-leaf.webp") center/contain no-repeat;transform:scaleX(-1);pointer-events:none}
  .fkm-sc-art{display:block;width:100%;height:auto;aspect-ratio:200/125;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 70%,transparent 100%)}
  .fkm-shortcuts>a>svg,.fkm-shortcuts>button>svg{display:none}
  .fkm-shortcuts span{padding-right:26px!important;color:#2b1a12;font-size:13px}
@@ -89,14 +90,23 @@
  .fkm-bottom-art{display:none}
 }
 @media(max-width:360px){
- .fkm-hero h1{font-size:28px}.fkm-art-mw{width:48%}
+ .fkm-hero h1{font-size:28px}.fkm-hero p{max-width:52%;font-size:11.5px}.fkm-art-mw{width:48%}
  .fkm-actions a{font-size:12.5px}.fkm-status.is-ready strong{font-size:16px}.fkm-status button{padding:6px 10px;font-size:12px}
  .fkm-shortcuts span{font-size:11.5px;padding-right:22px!important}.fkm-shortcuts b{width:26px!important;height:26px!important}
 }
 @media(max-width:600px){
  .fkm-hero h1{font-size:clamp(26px,7.9vw,31px)}
- .fkm-art-mw{width:47%;top:14px}
+ .fkm-art-mw{width:49%;top:15px}
  .fkm-shortcuts>a,.fkm-shortcuts>button{padding-bottom:48px}
  .fkm-shortcuts span{padding-right:0!important;font-size:12.5px}
  .fkm-shortcuts b{bottom:9px!important}
 }
+
+/* 19 Des 2026: tautan Mutasi Data (dipindah dari menu Lainnya Beranda HP) */
+.fkm-mutasi{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:12px 14px;border:1px solid #f3dcc8;border-radius:18px;background:#fff;color:#0b2354;text-decoration:none;box-shadow:0 4px 9px #a4002510}
+.fkm-mutasi-ic{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:13px;background:#fff1e6;color:#f26a12}
+.fkm-mutasi-ic svg{width:21px;height:21px}
+.fkm-mutasi>span:nth-child(2){display:grid;gap:2px;flex:1;min-width:0}
+.fkm-mutasi b{font-size:14px;font-weight:800}
+.fkm-mutasi small{font-size:11.5px;color:#64708a;line-height:1.3}
+.fkm-mutasi i{font-style:normal;font-size:22px;color:#f26a12;line-height:1}

@@ -44,9 +44,9 @@ $idm_recent=array_slice($idm_period,0,2,TRUE);
 $idm_badge=array('paid'=>array('Lunas','paid'),'unpaid'=>array('Belum','unpaid'),'pending'=>array('Menunggu','pending'));
 ?>
 <main class="letter-page cdx-page crd-page crd-dues mw-page">
- <header class="mw-header mw-only"><?php $this->load->view('site/mobile_brand_header',array('settings'=>$settings,'mw_title'=>'Iuran Saya')); ?></header>
+ <header class="mw-header mw-only"><?php $this->load->view('site/mobile_brand_header',array('settings'=>$settings)); ?></header>
  <section class="idm mw-only" aria-label="Iuran saya">
-  <div class="idm-hero"><img src="<?= base_url('assets/img/letters/mw-letters-hero.jpg') ?>" alt="" aria-hidden="true" width="941" height="250"><a class="idm-back" href="<?= site_url('warga') ?>"><?= official_svg('back') ?>Kembali</a></div>
+  <div class="idm-hero"><img src="<?= base_url('assets/img/letters/mw-letters-hero.webp') ?>" alt="" aria-hidden="true" width="941" height="250"><a class="idm-back app-back" href="<?= site_url('warga') ?>"><?= official_svg('back') ?>Kembali</a></div>
   <?php if($this->session->flashdata('notice')): ?><div class="portal-success idm-flash"><?= html_escape($this->session->flashdata('notice')) ?></div><?php endif; ?>
   <?php if($this->session->flashdata('due_error')): ?><div class="error idm-flash" role="alert"><?= html_escape($this->session->flashdata('due_error')) ?></div><?php endif; ?>
   <div class="idm-metrics" aria-label="Ringkasan iuran">
@@ -100,7 +100,7 @@ $idm_badge=array('paid'=>array('Lunas','paid'),'unpaid'=>array('Belum','unpaid')
  </section>
 <div class="cdx-wrap">
  <?php $this->load->view('citizen/topbar',array('crumbs'=>array(array('Beranda','warga'),array('Layanan Warga','warga/layanan'),array('Iuran Saya','')))); ?>
- <section class="cdx-hero cpx-warm"><img src="<?= base_url('assets/mockup/citizen-dues-hero.png') ?>" alt=""><span class="cdx-hero-icon"><?= official_svg('wallet') ?></span><div><h1>Iuran <b>Saya</b></h1><p>Lihat tagihan, kirim pembayaran, dan pantau status verifikasi dengan mudah.</p></div></section>
+ <section class="cdx-hero cpx-warm"><img src="<?= base_url('assets/mockup/citizen-dues-hero.webp') ?>" alt=""><span class="cdx-hero-icon"><?= official_svg('wallet') ?></span><div><h1>Iuran <b>Saya</b></h1><p>Lihat tagihan, kirim pembayaran, dan pantau status verifikasi dengan mudah.</p></div></section>
  <?php if($this->session->flashdata('notice')): ?><div class="portal-success cdx-flash"><?= html_escape($this->session->flashdata('notice')) ?></div><?php endif; ?>
  <?php if($this->session->flashdata('due_error')): ?><div class="error cdx-flash" role="alert"><?= html_escape($this->session->flashdata('due_error')) ?></div><?php endif; ?>
  <section class="cdx-metrics" aria-label="Ringkasan iuran">
@@ -130,7 +130,7 @@ $idm_badge=array('paid'=>array('Lunas','paid'),'unpaid'=>array('Belum','unpaid')
     <?php else: ?><p class="cdx-done"><?= official_svg('check-circle') ?>Tagihan ini sudah lunas.</p><?php endif; ?>
    </div></td></tr>
   <?php endforeach; ?>
-   <tr data-empty-row<?= $dues?' hidden':'' ?>><td colspan="9" class="cpx-empty"><?php if($dues): ?><p>Tidak ada tagihan yang cocok dengan filter.</p><?php else: ?><img src="<?= base_url('assets/mockup/citizen-dues-empty.png') ?>" alt=""><strong>Belum ada tagihan untuk akun Anda.</strong><p>Tagihan iuran akan muncul di sini setelah dibuat oleh pengurus RT.</p><a class="cdx-report" href="<?= site_url('keuangan') ?>"><?= official_svg('chart') ?>Lihat Laporan Kas</a><?php endif; ?></td></tr>
+   <tr data-empty-row<?= $dues?' hidden':'' ?>><td colspan="9" class="cpx-empty"><?php if($dues): ?><p>Tidak ada tagihan yang cocok dengan filter.</p><?php else: ?><img src="<?= base_url('assets/mockup/citizen-dues-empty.webp') ?>" alt=""><strong>Belum ada tagihan untuk akun Anda.</strong><p>Tagihan iuran akan muncul di sini setelah dibuat oleh pengurus RT.</p><a class="cdx-report" href="<?= site_url('keuangan') ?>"><?= official_svg('chart') ?>Lihat Laporan Kas</a><?php endif; ?></td></tr>
   </tbody></table></div>
  </section>
 </div><?php $this->load->view('citizen/red_deco'); ?></main>

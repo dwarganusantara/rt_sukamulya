@@ -1,0 +1,78 @@
+/* Program Kerja warga — versi HP (<=600px), mockup 18 Des 2026. Header krem-oranye & hiasan bawah: mobile-orange-shell.css (.mos-page).
+   Desktop/tablet tetap desain lama; ikon tambahan (.cwp-mi) dan ilustrasi hero hanya tampil di HP. */
+.portal-body .cwp-page .cwp-mi,.portal-body .cwp-page .cwp-hero-art{display:none!important}
+@media(max-width:600px){
+ body.portal-body .cwp-page{--or:#f26a10;--or2:#ff9a2e;--nv:#0d1b3e;--tx:#3d4559;background:linear-gradient(180deg,#fdf8f4,#fdf3ea 75%)!important;font-family:Nunito,'Segoe UI',sans-serif}
+
+ /* ---- Kembali (oranye) ---- */
+ body .cwp-page .cdx-back{background:linear-gradient(180deg,#ff7a2a,#e8501a)!important;box-shadow:0 6px 14px #e8501a45!important}
+
+ /* ---- Hero ---- */
+ body.portal-body .cwp-page .cwp-hero{position:relative;display:flex!important;align-items:center;gap:12px;min-height:0!important;margin:10px 0 12px!important;padding:16px 12px 18px!important;overflow:hidden;border:1px solid #fbe2e3!important;border-radius:22px!important;background:linear-gradient(105deg,#fff 0,#fff6f6 45%,#feeaec 100%)!important;box-shadow:0 8px 22px #c2551a14!important}
+ body.portal-body .cwp-page .cwp-hero:after{content:"";position:absolute;left:30%;right:-4%;bottom:-18px;height:40px;border-top:4px solid #e3172f;border-radius:60% 0 0 0;opacity:.55;transform:rotate(-4deg);pointer-events:none}
+ body.portal-body .cwp-page .cwp-hero>img:not(.cwp-hero-art){display:none!important}
+ body.portal-body .cwp-page .cwp-hero .cdx-hero-icon{position:relative;z-index:1;display:grid!important;place-items:center;flex:none;width:58px!important;height:58px!important;margin:0!important;border-radius:17px!important;background:linear-gradient(160deg,#ff6a3d,#d9261b)!important;color:#fff!important;box-shadow:0 8px 16px #d9261b40!important}
+ body.portal-body .cwp-page .cwp-hero .cdx-hero-icon svg{width:30px!important;height:30px!important;fill:currentColor}
+ body.portal-body .cwp-page .cwp-hero>div{position:relative;z-index:1;min-width:0;max-width:58%}
+ body.portal-body .cwp-page .cwp-hero h1{margin:0!important;color:var(--nv)!important;font-size:clamp(21px,6.2vw,24px)!important;font-weight:900!important;line-height:1.1!important}
+ body.portal-body .cwp-page .cwp-hero h1 b{color:var(--or)!important;font-weight:900}
+ body.portal-body .cwp-page .cwp-hero p{margin:5px 0 0!important;color:var(--tx)!important;font-size:12.5px!important;font-weight:600;line-height:1.35!important}
+ body.portal-body .cwp-page .cwp-hero-art{display:block!important;position:absolute;right:-4px;bottom:6px;width:92px;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 25%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 22%),linear-gradient(180deg,transparent 0,#000 25%);mask-composite:intersect;pointer-events:none}
+
+ /* ---- Ringkasan 3 kolom ---- */
+ body.portal-body .cwp-page .cwp-stats{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 14px!important}
+ body.portal-body .cwp-page .cwp-stats>div{grid-column:auto!important;display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;gap:0 7px!important;align-items:center;min-height:68px!important;padding:10px 8px!important;border-radius:16px!important;box-shadow:0 5px 14px #c2551a10!important}
+ body.portal-body .cwp-page .cwp-stats>div:nth-child(1){background:#eef5ff!important;border:1px solid #d9e7fb!important}
+ body.portal-body .cwp-page .cwp-stats>div:nth-child(2){background:#fff6ee!important;border:1px solid #fbe3cf!important}
+ body.portal-body .cwp-page .cwp-stats>div:nth-child(3){background:#f1fbf1!important;border:1px solid #d7f0d9!important}
+ body.portal-body .cwp-page .cwp-stats>div>span:is(.active,.paused,.done){display:grid!important;grid-row:1/3;width:32px!important;height:32px!important;min-width:32px!important;flex:none!important;border-radius:50%!important;color:#fff!important;box-shadow:0 4px 9px #0000001f}
+ body.portal-body .cwp-page .cwp-stats .active{background:linear-gradient(160deg,#5aaeff,#1f6fe0)!important}
+ body.portal-body .cwp-page .cwp-stats .paused{background:linear-gradient(160deg,#ffb347,#f47b12)!important}
+ body.portal-body .cwp-page .cwp-stats .done{background:linear-gradient(160deg,#4cd964,#1e9e3a)!important}
+ body.portal-body .cwp-page .cwp-stats svg{width:20px!important;height:20px!important}
+ body.portal-body .cwp-page .cwp-stats strong{align-self:end;color:var(--nv)!important;font-size:22px!important;font-weight:900;line-height:1!important}
+ body.portal-body .cwp-page .cwp-stats small{align-self:start;color:var(--tx)!important;font-size:11px!important;line-height:1.2}
+
+ /* ---- Kartu program ---- */
+ body.portal-body .cwp-page .cwp-list{gap:12px}
+ body.portal-body .cwp-page .cwp-card{padding:16px 14px 12px!important;border:1px solid #f6e6dc!important;border-radius:22px!important;background:#fff!important;box-shadow:0 8px 22px #c2551a14!important}
+ body.portal-body .cwp-page .cwp-card>header{gap:6px 13px;padding-bottom:12px;border-bottom:1px solid #eee7e1}
+ body.portal-body .cwp-page .cwp-icon{width:56px;height:56px;border-radius:16px;background:#fff0df;color:var(--or);box-shadow:0 4px 10px #f26a101a}
+ body.portal-body .cwp-page .cwp-icon svg{width:30px;height:30px}
+ body.portal-body .cwp-page .cwp-card>header small{color:var(--or);font-size:12.5px;letter-spacing:.03em}
+ body.portal-body .cwp-page .cwp-card h2{color:var(--nv);font-size:22px;font-weight:900}
+ body.portal-body .cwp-page .cwp-card>header{flex-wrap:wrap!important;align-items:center!important}
+ body.portal-body .cwp-page .cwp-card>header>div{flex:1 1 calc(100% - 72px)!important}
+ body.portal-body .cwp-page .cwp-card .ops-badge{margin-left:69px;margin-top:-4px;padding:5px 14px;font-size:13px}
+ body.portal-body .cwp-page .cwp-desc{margin:10px 0 0;color:var(--tx);font-size:13px}
+ body.portal-body .cwp-page .cwp-mi{display:inline-grid!important;place-items:center;flex:none}
+ body.portal-body .cwp-page .cwp-mi svg{width:22px;height:22px}
+ /* Rincian: ikon | label | : nilai */
+ body.portal-body .cwp-page .cwp-meta{display:block;margin:6px 0 0}
+ body.portal-body .cwp-page .cwp-meta>div{display:grid;grid-template-columns:30px 118px minmax(0,1fr);align-items:center;gap:0 4px;padding:10px 2px;border-radius:0;background:none;border-bottom:1px solid #eee7e1}
+ body.portal-body .cwp-page .cwp-meta .cwp-mi{color:#4a556b}
+ body.portal-body .cwp-page .cwp-meta dt{color:var(--tx);font-size:13.5px;font-weight:600;text-transform:none}
+ body.portal-body .cwp-page .cwp-meta dd{display:flex;gap:8px;margin:0;color:var(--nv);font-size:13.5px;font-weight:800;line-height:1.3}
+ body.portal-body .cwp-page .cwp-meta dd:before{content:":";color:var(--tx);font-weight:600}
+ /* Progres */
+ body.portal-body .cwp-page .cwp-progress{margin-top:12px}
+ body.portal-body .cwp-page .cwp-progress>div{align-items:center;margin-bottom:9px;color:var(--nv);font-size:15px}
+ body.portal-body .cwp-page .cwp-progress>div strong{display:flex;align-items:center;gap:8px;font-weight:900}
+ body.portal-body .cwp-page .cwp-progress .cwp-mi{width:22px!important;height:22px!important;border-radius:0!important;background:none!important;color:var(--or)}
+ body.portal-body .cwp-page .cwp-progress>div b{color:var(--or);font-size:18px;font-weight:900}
+ body.portal-body .cwp-page .cwp-progress>span{height:12px;background:#e9ebef}
+ body.portal-body .cwp-page .cwp-progress>span>i{background:linear-gradient(90deg,#ff9a2e,#f26a10)}
+ /* Anggaran & realisasi */
+ body.portal-body .cwp-page .cwp-card>footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:16px -6px 0;padding:14px 8px;border-radius:18px;background:#fff7ec;color:var(--tx);font-size:13px}
+ body.portal-body .cwp-page .cwp-card>footer>span{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:0 8px;padding:0 6px}
+ body.portal-body .cwp-page .cwp-card>footer>span+span{border-left:1px solid #f1d9c2}
+ body.portal-body .cwp-page .cwp-card>footer .cwp-mi{grid-row:1/3;color:var(--or)}
+ body.portal-body .cwp-page .cwp-card>footer .cwp-mi svg{width:30px;height:30px}
+ body.portal-body .cwp-page .cwp-card>footer strong{margin:0;color:var(--nv);font-size:clamp(14px,4.4vw,17px);font-weight:900;white-space:nowrap}
+
+}
+@media(max-width:360px){
+ body.portal-body .cwp-page .cwp-stats small{font-size:10.5px!important}
+ body.portal-body .cwp-page .cwp-meta>div{grid-template-columns:28px minmax(0,100px) minmax(0,1fr)}
+ body.portal-body .cwp-page .cwp-hero>div{max-width:70%}
+}

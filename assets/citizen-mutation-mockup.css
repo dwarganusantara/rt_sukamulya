@@ -1,0 +1,45 @@
+/* Mutasi Data Keluarga — HP mengikuti mockup 19 Des 2026 (lebar acuan 941 px, 1u = lebar layar / 941).
+   Lapisan terakhir di atas citizen-mutation-mobile.css + citizen-mutation-compact.css.
+   Logo default proyek dipertahankan; tombol Kembali tetap disembunyikan (aturan global HP). Desktop tidak berubah. */
+@media(max-width:600px){
+ #mtx{--u:calc(min(100vw,600px)/941);--navy:#0d2350;--org:#f26a12}
+ #mtx .cdx-wrap{padding:calc(14 * var(--u)) calc(22 * var(--u)) 0!important}
+ html body:has(#mtx) .live-chat-float.live-chat-float{display:none!important}
+
+ /* Judul: ikon oranye + garis, teks navy, gambar keluarga membulat di kanan */
+ #mtx .mtx-hero.cdx-hero{position:relative;display:grid!important;grid-template-columns:calc(124 * var(--u)) minmax(0,1fr)!important;align-items:center!important;gap:calc(46 * var(--u))!important;min-height:0!important;height:calc(290 * var(--u))!important;margin:0 0 calc(26 * var(--u))!important;padding:0 calc(340 * var(--u)) 0 calc(20 * var(--u))!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+ #mtx .mtx-hero.cdx-hero::before,#mtx .mtx-hero.cdx-hero::after{display:none!important}
+ #mtx .mtx-hero .cdx-hero-icon{align-self:center!important;width:calc(124 * var(--u))!important;height:calc(124 * var(--u))!important;margin:calc(-40 * var(--u)) 0 0!important;border-radius:calc(26 * var(--u))!important;background:linear-gradient(145deg,#ff8b22,#f25c0a)!important;color:#fff!important;box-shadow:0 calc(10 * var(--u)) calc(22 * var(--u)) #f0601a40!important}
+ #mtx .mtx-hero .cdx-hero-icon .off-svg{width:calc(78 * var(--u))!important;height:calc(78 * var(--u))!important}
+ #mtx .mtx-hero>div{position:relative;z-index:1;min-width:0}
+ #mtx .mtx-hero>div::before{content:"";position:absolute;left:calc(-26 * var(--u));top:calc(2 * var(--u));width:calc(4 * var(--u));height:calc(120 * var(--u));border-radius:9px;background:var(--org)}
+ #mtx .mtx-hero h1{max-width:calc(320 * var(--u));margin:0 0 calc(12 * var(--u))!important;color:var(--navy)!important;font-size:calc(52 * var(--u))!important;font-weight:900!important;line-height:1.04!important;white-space:normal!important}
+ #mtx .mtx-hero h1 b{display:inline;color:var(--navy)!important}
+ #mtx .mtx-hero p{display:block!important;-webkit-line-clamp:unset!important;margin:0!important;color:#3b4256!important;font-size:calc(26 * var(--u))!important;line-height:1.24!important;overflow:visible!important;max-width:calc(310 * var(--u))}
+ #mtx .mtx-hero>img{position:absolute!important;top:0!important;right:0!important;left:auto!important;width:calc(400 * var(--u))!important;height:100%!important;border-radius:calc(30 * var(--u))!important;object-fit:cover!important;object-position:50% 22%!important;opacity:1!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%)!important;mask-image:linear-gradient(90deg,transparent,#000 14%)!important}
+
+ /* Kartu jenis mutasi */
+ #mtx .mtx-submit.cdx-card{margin:0 0 calc(30 * var(--u))!important;padding:calc(20 * var(--u)) calc(22 * var(--u))!important;border:0!important;border-radius:calc(40 * var(--u))!important;background:#fff!important;box-shadow:0 calc(8 * var(--u)) calc(24 * var(--u)) #71451c14!important}
+ #mtx .mtx-submit>.cdx-head{display:none!important}
+ #mtx .mtx-types{display:grid!important;gap:calc(22 * var(--u))!important;margin:0!important}
+ #mtx .mtx-type{display:grid!important;grid-template-columns:calc(96 * var(--u)) minmax(0,1fr) calc(60 * var(--u))!important;align-items:center;gap:calc(42 * var(--u))!important;min-height:0!important;height:calc(114 * var(--u))!important;padding:0 calc(24 * var(--u)) 0 calc(40 * var(--u))!important;border:0!important;border-radius:calc(26 * var(--u))!important}
+ #mtx .mtx-type-icon{position:relative;display:grid!important;place-items:center;width:calc(96 * var(--u))!important;height:calc(96 * var(--u))!important;background:none!important}
+ #mtx .mtx-type-icon .off-svg{width:calc(84 * var(--u))!important;height:calc(84 * var(--u))!important}
+ #mtx .mtx-type-icon i{width:calc(36 * var(--u))!important;height:calc(36 * var(--u))!important;font-size:calc(30 * var(--u))!important}
+ #mtx .mtx-type-copy{min-width:0}
+ #mtx .mtx-type-copy strong{display:block;color:var(--navy)!important;font-size:calc(33 * var(--u))!important;font-weight:900!important;line-height:1.15!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mtx .mtx-type-copy small{display:block;margin-top:calc(6 * var(--u))!important;color:#3b4256!important;font-size:calc(25 * var(--u))!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mtx .mtx-type-arrow{display:grid!important;place-items:center;width:calc(60 * var(--u))!important;height:calc(60 * var(--u))!important;border-radius:50%!important;background:#fff!important;box-shadow:0 calc(3 * var(--u)) calc(10 * var(--u)) #0000000f!important}
+ #mtx .mtx-type-arrow .off-svg{width:calc(30 * var(--u))!important;height:calc(30 * var(--u))!important}
+
+ /* Riwayat Mutasi */
+ #mtx .mtx-history.cdx-card{position:relative;margin:0 calc(4 * var(--u)) calc(20 * var(--u))!important;padding:calc(26 * var(--u)) calc(36 * var(--u)) calc(30 * var(--u))!important;border:0!important;border-radius:calc(40 * var(--u))!important;background:#fff url("mockup/mobile-card-leaf.webp") right calc(8 * var(--u)) top calc(4 * var(--u))/calc(160 * var(--u)) auto no-repeat!important;box-shadow:0 calc(8 * var(--u)) calc(24 * var(--u)) #71451c14!important}
+ #mtx .mtx-history .cdx-head{display:grid!important;grid-template-columns:calc(98 * var(--u)) minmax(0,1fr)!important;align-items:center;gap:calc(10 * var(--u)) calc(38 * var(--u))!important;margin:0!important;padding:0!important;border:0!important}
+ #mtx .mtx-history .cdx-head>span{width:calc(98 * var(--u))!important;height:calc(98 * var(--u))!important;border-radius:calc(24 * var(--u))!important;background:linear-gradient(145deg,#3aa0ff,#1570e8)!important;color:#fff!important;box-shadow:0 calc(8 * var(--u)) calc(18 * var(--u)) #1570e833!important}
+ #mtx .mtx-history .cdx-head>span .off-svg{width:calc(56 * var(--u))!important;height:calc(56 * var(--u))!important}
+ #mtx .mtx-history .cdx-head h2{margin:0 0 calc(8 * var(--u))!important;color:var(--navy)!important;font-size:calc(37 * var(--u))!important;font-weight:900!important}
+ #mtx .mtx-history .cdx-head p{margin:0!important;color:#3b4256!important;font-size:calc(25 * var(--u))!important;white-space:nowrap}
+ #mtx .mtx-history-link{grid-column:1/-1!important;display:flex!important;align-items:center;justify-content:center;gap:calc(26 * var(--u))!important;height:calc(84 * var(--u))!important;min-height:0!important;margin:calc(26 * var(--u)) 0 0!important;border:2px solid var(--org)!important;border-radius:999px!important;background:#fff!important;color:var(--org)!important;font-size:calc(33 * var(--u))!important;font-weight:800!important}
+ #mtx .mtx-history-link .off-svg{width:calc(40 * var(--u))!important;height:calc(40 * var(--u))!important}
+ #mtx .mtx-history .cdx-scroll:has(.mtx-empty-row){display:none!important}
+}
