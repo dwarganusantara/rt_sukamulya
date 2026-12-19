@@ -96,7 +96,7 @@ class Master_kk extends Ops_Controller
     public function baru()
     {
         $this->guard_admin('kk.create');
-        if (!$this->master_ready()) $this->back('admin/keluarga', '', 'Master data belum siap. Jalankan integrated_residence_upgrade.sql setelah backup database.');
+        if (!$this->master_ready()) $this->back('admin/keluarga', '', 'Master data belum siap. Jalankan database sql/migrations/integrated_residence_upgrade.sql setelah backup database.');
         $mode = $this->choice('mode', array('ocr' => 1, 'manual' => 1), 'manual', $this->input->method(TRUE) === 'POST' ? 'post' : 'get');
         $request_id = (int) ($this->input->method(TRUE) === 'POST' ? $this->input->post('draft') : $this->input->get('draft'));
         $fields = $this->kk_fields->normalize(array());
@@ -176,7 +176,7 @@ class Master_kk extends Ops_Controller
     {
         $this->guard_admin('akun.invite');
         $this->post_only();
-        if (!$this->master_ready()) $this->back('admin/keluarga', '', 'Undangan akun belum siap. Jalankan integrated_residence_upgrade.sql setelah backup database.');
+        if (!$this->master_ready()) $this->back('admin/keluarga', '', 'Undangan akun belum siap. Jalankan database sql/migrations/integrated_residence_upgrade.sql setelah backup database.');
         $id = (int) $id;
         $token = bin2hex(random_bytes(32));
         try {

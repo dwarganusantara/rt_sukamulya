@@ -61,7 +61,7 @@ body:has(.mw-page)>.dwb-shell,body:has(.mw-page) .citizen-back-bar,body:has(.mw-
 /* Kartu pengumuman: gambar berbingkai, tanggal, judul, panah */
 .mw-page .anx-grid{gap:14px!important}
 .mw-page .anx-card{padding:12px!important;border:1px solid #fff!important;border-radius:24px!important;background:#fffaf6!important;box-shadow:0 10px 24px #c2551a17!important}
-.mw-page .anx-card:after{content:""!important;right:0!important;bottom:0!important;width:96px!important;height:46px!important;background:url("mockup/mobile-card-leaf.png") right bottom/contain no-repeat!important;border-radius:0!important;opacity:1!important;mix-blend-mode:multiply}
+.mw-page .anx-card:after{content:""!important;right:0!important;bottom:0!important;width:96px!important;height:46px!important;background:url("mockup/mobile-card-leaf.webp") right bottom/contain no-repeat!important;border-radius:0!important;opacity:1!important;mix-blend-mode:multiply}
 .mw-page .anx-image{border-radius:16px;aspect-ratio:16/8.6!important}
 .mw-page .anx-cat{top:12px!important;left:12px!important;padding:7px 14px!important;background:linear-gradient(95deg,var(--mw-or2),var(--mw-or))!important;font-size:14px!important;box-shadow:0 6px 14px #f05a1440!important}
 .mw-page .anx-cat.is-informasi{background:linear-gradient(95deg,#3b82f6,#1d4ed8)!important}
@@ -114,7 +114,7 @@ body:has(.mw-page)>.dwb-shell,body:has(.mw-page) .citizen-back-bar,body:has(.mw-
 .mw-page .inf-cards{width:calc(100% - 24px)!important;margin:6px auto 0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 .portal-body .mw-page .inf-card{min-height:0!important;padding:10px 12px 54px!important;border:1px solid #fff!important;border-radius:20px!important;background:#fffaf6!important;box-shadow:0 8px 20px #c2551a17!important}
 .mw-page .inf-card:before{bottom:-80px!important;opacity:.7}
-.mw-page .inf-card:after{left:0!important;right:auto!important;bottom:0!important;width:76px!important;height:38px!important;border-radius:0!important;background:url("mockup/mobile-card-leaf.png") center/contain no-repeat!important;transform:scaleX(-1);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(270deg,transparent,#000 45%);mask-image:linear-gradient(270deg,transparent,#000 45%)}
+.mw-page .inf-card:after{left:0!important;right:auto!important;bottom:0!important;width:76px!important;height:38px!important;border-radius:0!important;background:url("mockup/mobile-card-leaf.webp") center/contain no-repeat!important;transform:scaleX(-1);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(270deg,transparent,#000 45%);mask-image:linear-gradient(270deg,transparent,#000 45%)}
 .mw-page .inf-card img{max-width:100%!important;margin:0 auto 10px!important}
 .mw-page .inf-card strong{font-size:16px!important;color:var(--mw-ink)!important}
 .mw-page .inf-card small{margin-top:4px!important;font-size:12.5px!important;line-height:1.4!important;color:var(--mw-tx)!important}
@@ -132,4 +132,90 @@ body:has(.mw-page) .mbx-nav .active{background:var(--mw-peach,#ffeadb)!important
 .mw-page .anx-hero h1{font-size:27px!important}.mw-page .anx-hero p{max-width:80%}
 .mw-page .anx-filters a{padding:0 13px!important;font-size:13.5px!important}
 .mw-page .inf-copy h1{font-size:32px!important}.mw-page .inf-card strong{font-size:14.5px!important}.mw-page .inf-card small{font-size:11.5px!important}
+}
+/* Logo mobile 2026-12-18: emblem transparan tanpa kotak putih */
+@media(max-width:600px){.mw-logo{background:none;box-shadow:none;border-radius:0}.mw-logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #00000029)}}
+/* 19 Des 2026: warga login — foto profil bulat di header (sesuai mockup HP). */
+.mw-header .mw-actions a.mw-avatar{padding:0;overflow:hidden;background:#fff}
+.mw-header .mw-actions a.mw-avatar img{display:block;width:100%;height:100%;border:3px solid #fff;border-radius:50%;object-fit:cover}
+
+/* Pengumuman HP 2026-12-19: kartu horizontal dan ritme visual sesuai referensi. Logo tetap dari mobile_brand_header.php. */
+@media(max-width:600px){
+ .mw-page.announcement-page{padding-bottom:calc(86px + env(safe-area-inset-bottom));background:
+   radial-gradient(circle at 100% 38%,#fff0df 0,transparent 34%),
+   linear-gradient(180deg,#fffdf9,#fff7ef 72%,#fffaf5)!important}
+ .mw-page.announcement-page .anx-hero{min-height:290px!important;border-radius:0 0 30px 30px;background:#fff8ef!important;box-shadow:0 9px 25px #7d4c1b1c}
+ .mw-page.announcement-page .anx-hero-art{inset:0!important;width:100%!important;height:100%!important;bottom:auto!important}
+ .mw-page.announcement-page .anx-hero-art img{object-position:61% center!important;-webkit-mask-image:none;mask-image:none;opacity:.98}
+ .mw-page.announcement-page .anx-hero-copy{min-height:290px;padding:16px 16px 30px!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+ .mw-page.announcement-page .anx-back{min-height:46px;padding:0 20px;background:linear-gradient(105deg,#ff861d,#f4450b)!important;color:#fff!important;border:0;box-shadow:0 8px 18px #f05a1538!important}
+ .mw-page.announcement-page .anx-back svg{color:#fff}.mw-page.announcement-page .anx-eyebrow{display:none!important}
+ .mw-page.announcement-page .anx-hero h1{display:flex;align-items:center;gap:9px;max-width:62%;margin:28px 0 7px!important;color:#092858!important;-webkit-text-fill-color:#092858!important;font-size:clamp(31px,9.5vw,41px)!important;line-height:1!important;text-shadow:0 0 12px #fff8ef,0 0 5px #fff8ef}
+ .mw-page.announcement-page .mw-title-icon{display:grid;place-items:center;flex:none;color:#f15a14}.mw-page.announcement-page .mw-title-icon svg{width:36px;height:36px}
+ .mw-page.announcement-page .anx-hero p{max-width:55%;margin:0!important;color:#35465c!important;font-size:14px!important;line-height:1.35!important;text-shadow:0 0 10px #fff8ef,0 0 4px #fff8ef}
+
+ .mw-page.announcement-page .anx-content{width:calc(100% - 20px)!important;margin:12px auto 0!important}
+ .mw-page.announcement-page .anx-tools{gap:11px!important;margin-bottom:14px!important}
+ .mw-page.announcement-page .anx-search{height:58px!important;padding-left:16px!important;border-radius:22px!important;box-shadow:0 9px 22px #8b551c1c!important}
+ .mw-page.announcement-page .anx-search input{font-size:15px!important}.mw-page.announcement-page .anx-search button{height:44px!important;padding:0 19px!important;border-radius:17px!important;background:#fff0df!important}
+ .mw-page.announcement-page .anx-filters{gap:8px!important;margin:0 -10px!important;padding:3px 10px 9px!important;scrollbar-width:none}
+ .mw-page.announcement-page .anx-filters::-webkit-scrollbar{display:none}.mw-page.announcement-page .anx-filters a{min-height:46px!important;padding:0 17px!important;border-radius:999px!important;font-size:13px!important}
+
+ .mw-page.announcement-page .anx-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:11px!important}
+ .mw-page.announcement-page .anx-card{display:grid;grid-template-columns:minmax(112px,42%) minmax(0,1fr);min-height:142px;padding:10px!important;border-radius:23px!important;overflow:hidden;transform:none!important}
+ .mw-page.announcement-page .anx-image{width:100%;height:100%;min-height:122px;aspect-ratio:auto!important;border-radius:17px!important}
+ .mw-page.announcement-page .anx-image img{height:100%;object-fit:cover}.mw-page.announcement-page .anx-cat{top:8px!important;left:8px!important;max-width:calc(100% - 16px);padding:5px 9px!important;gap:4px!important;font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mw-page.announcement-page .anx-cat svg{width:13px;height:13px;flex:none}
+ .mw-page.announcement-page .anx-body{display:grid!important;grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:auto 1fr;align-items:center;align-content:center;gap:5px 5px;padding:8px 2px 8px 12px!important}
+ .mw-page.announcement-page .anx-body time{grid-column:1/-1;align-self:end;gap:5px;color:#5d6b7d!important;font-size:10.5px!important;white-space:nowrap}.mw-page.announcement-page .anx-body time svg{width:14px;height:14px}
+ .mw-page.announcement-page .anx-body h2{grid-column:1;align-self:start;max-height:3.75em;margin:0!important;font-size:clamp(14px,4vw,17px)!important;line-height:1.22!important;overflow:hidden}
+ .mw-page.announcement-page .anx-more{grid-column:2;grid-row:2;align-self:center;width:34px;height:34px;border-radius:50%;background:#fff0df;box-shadow:0 4px 10px #9b5c1c1b}.mw-page.announcement-page .anx-more svg{width:20px;height:20px}
+ .mw-page.announcement-page .anx-card:after{width:74px!important;height:37px!important;opacity:.8!important}
+}
+@media(max-width:350px){
+ .mw-page.announcement-page .anx-hero{min-height:270px!important}.mw-page.announcement-page .anx-hero-copy{min-height:270px}.mw-page.announcement-page .anx-hero h1{font-size:29px!important}.mw-page.announcement-page .anx-hero p{max-width:60%;font-size:12.5px!important}
+ .mw-page.announcement-page .anx-card{grid-template-columns:105px minmax(0,1fr);min-height:132px;padding:8px!important}.mw-page.announcement-page .anx-image{min-height:116px}.mw-page.announcement-page .anx-body{padding-left:9px!important}.mw-page.announcement-page .anx-body h2{font-size:13.5px!important}
+}
+
+/* 19 Des 2026: angka pemberitahuan pada lonceng header (warga login) */
+.mw-header .mw-actions a{position:relative}.mw-header .mw-actions .mw-count{position:absolute;top:-3px;right:-3px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border:2px solid #fff;border-radius:999px;background:#ef3b2d;color:#fff;font-style:normal;font-size:10.5px;font-weight:800;line-height:1;box-shadow:0 2px 6px #ef3b2d55}
+
+/* Agenda HP: gambar proporsional dan kartu horizontal agar daftar lebih ringkas. */
+@media(max-width:600px){
+ .mw-page.agl-page{padding-bottom:calc(84px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#fffdf9,#fff7ef 72%,#fffaf5)!important}
+ .mw-page.agl-page .anx-hero-copy{padding-bottom:24px!important}
+ .mw-page.agl-page .anx-hero-art{top:5px!important;right:-3%!important;width:58%!important;height:126px!important}
+ .mw-page.agl-page .anx-hero-art img{object-position:75% 34%!important}
+ .mw-page.agl-page .anx-eyebrow{margin-top:14px!important}
+ .mw-page.agl-page .anx-hero p{max-width:68%;margin:5px 0 0!important;font-size:12.5px!important;line-height:1.38!important}
+ .mw-page.agl-page .anx-content{width:calc(100% - 20px)!important;margin-top:8px!important}
+ .mw-page.agl-page .anx-tools{gap:8px!important;margin-bottom:10px!important}
+ .mw-page.agl-page .anx-search{height:50px!important}
+ .mw-page.agl-page .anx-search button{height:38px!important;padding:0 17px!important}
+ .mw-page.agl-page .anx-filters{padding-bottom:5px!important;scrollbar-width:none}
+ .mw-page.agl-page .anx-filters::-webkit-scrollbar{display:none}
+ .mw-page.agl-page .anx-filters a{min-height:40px!important;padding:0 13px!important;font-size:12.5px!important}
+
+ .mw-page.agl-page .agl-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px!important}
+ .mw-page.agl-page .anx-card{display:grid;grid-template-columns:minmax(118px,39%) minmax(0,1fr);min-height:138px;padding:9px!important;border-radius:21px!important;overflow:hidden;transform:none!important}
+ .mw-page.agl-page .agl-grid .anx-image{width:100%;height:100%;min-height:120px;aspect-ratio:auto!important;border-radius:15px!important}
+ .mw-page.agl-page .anx-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+ .mw-page.agl-page .anx-cat{top:8px!important;left:8px!important;max-width:calc(100% - 16px);padding:5px 8px!important;gap:4px!important;font-size:9.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mw-page.agl-page .anx-cat svg{width:12px;height:12px;flex:none}
+ .mw-page.agl-page .anx-body{display:grid!important;grid-template-columns:minmax(0,1fr) 32px;grid-template-rows:auto auto 1fr;align-content:center;align-items:center;gap:4px 5px;padding:5px 1px 5px 10px!important}
+ .mw-page.agl-page .anx-body time{grid-column:1/-1;gap:5px;font-size:10.5px!important;white-space:nowrap}
+ .mw-page.agl-page .anx-body time svg{width:13px;height:13px}
+ .mw-page.agl-page .anx-body h2{grid-column:1/-1;max-height:2.5em;margin:0!important;font-size:clamp(13.5px,3.9vw,16px)!important;line-height:1.2!important;overflow:hidden}
+ .mw-page.agl-page .agl-meta{grid-column:1;display:grid;gap:2px!important;min-width:0;margin:0!important;font-size:10.5px!important;line-height:1.25}
+ .mw-page.agl-page .agl-meta span{min-width:0;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mw-page.agl-page .agl-meta svg{width:13px;height:13px;flex:none}
+ .mw-page.agl-page .anx-more{grid-column:2;grid-row:3;align-self:center;width:31px;height:31px;border-radius:50%;background:#fff0df;box-shadow:0 4px 10px #9b5c1c1b}
+ .mw-page.agl-page .anx-more svg{width:18px;height:18px}
+ .mw-page.agl-page .anx-card:after{width:62px!important;height:31px!important;opacity:.65!important}
+}
+@media(max-width:350px){
+ .mw-page.agl-page .anx-card{grid-template-columns:106px minmax(0,1fr);min-height:128px;padding:8px!important}
+ .mw-page.agl-page .agl-grid .anx-image{min-height:112px}
+ .mw-page.agl-page .anx-body{padding-left:8px!important}
+ .mw-page.agl-page .anx-body h2{font-size:13px!important}
 }

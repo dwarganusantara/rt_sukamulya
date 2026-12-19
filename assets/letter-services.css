@@ -2,7 +2,7 @@
 @media(max-width:1300px){.letter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.letter-tools,.letter-steps{align-items:stretch;flex-direction:column}.letter-search{min-width:0}.letter-search input{width:calc(100% - 30px)}}
 @media(max-width:520px){.letter-page .wrap{width:calc(100% - 28px)}.letter-grid{grid-template-columns:1fr}.letter-notice{flex-wrap:wrap}.letter-notice a{border-left:0;padding:0}.letter-filters button{padding:8px 10px}.letter-card{min-height:150px}}
-.letter-card .letter-icon{display:block;width:76px;height:76px;flex:0 0 76px;border-radius:12px;background-image:url('mockup/letter-icons-source.png');background-repeat:no-repeat;background-size:1738px 905px;font-size:0}
+.letter-card .letter-icon{display:block;width:76px;height:76px;flex:0 0 76px;border-radius:12px;background-image:url('mockup/letter-icons-source.webp');background-repeat:no-repeat;background-size:1738px 905px;font-size:0}
 .letter-icon-surat_pengantar,.letter-icon-lainnya{background-position:-299px -242px}
 .letter-icon-domisili,.letter-icon-renovasi{background-position:-585px -242px}
 .letter-icon-kematian{background-position:-870px -242px}

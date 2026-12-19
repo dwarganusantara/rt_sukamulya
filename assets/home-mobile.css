@@ -77,3 +77,5 @@ body:has(.mh-home)>:is(.dwb-shell,.portal-home,.public-footer-banner,.mbx-nav,.w
 .mh-card h2{font-size:16px}.mh-card-head>a{font-size:11.5px}.mh-news>div{padding-right:78px}.mh-news-art{width:96px}
 }
 @media(max-width:340px){.mh-quick strong{font-size:10px;letter-spacing:-.03em}.mh-gloss-icon svg{width:30px;height:30px}}
+/* 19 Des 2026: pengunjung (belum login) memakai footer publik bersama (Beranda · Profil · Pengumuman · Galeri · Lainnya). */
+@media(max-width:600px){body:has(.mh-home.mh-guest)>.mbx-nav{display:grid!important}}

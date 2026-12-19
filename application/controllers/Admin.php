@@ -454,19 +454,19 @@ class Admin extends CI_Controller
     {
         $this->guard(array('admin', 'ketua'));
         $images = array(
-            'dashboard_page_image' => array('Dashboard Admin', 'Banner sambutan pada halaman utama admin.', 'assets/mockup/home-hero-v4.png'),
-            'citizen_dashboard_page_image' => array('Dashboard Warga', 'Ilustrasi banner selamat datang warga. Gunakan gambar tanpa tulisan; nama warga ditampilkan otomatis. Bawaan: gapura & kartu kutipan yang isinya diambil dari Pengaturan → Identitas RT.', 'assets/img/dashboard/portal-hero-v2.jpg'),
-            'citizen_footer_image' => array('Footer Portal Warga', 'Ilustrasi kampung & taman di footer dashboard warga. Gunakan gambar lebar tanpa tulisan (mis. 1600 × 200 px); identitas RT dan slogan ditampilkan otomatis di atasnya.', 'assets/img/dashboard/footer-banner-v2.jpg'),
-            'home_banner_jpg' => array('Beranda', 'Halaman utama yang dilihat semua pengunjung.', 'assets/mockup/home-banner.jpg'),
-            'profile_page_image' => array('Profil', 'Halaman profil dan informasi RT.', 'assets/mockup/information-hero-v2.png'),
-            'announcement_page_image' => array('Pengumuman', 'Halaman daftar pengumuman untuk warga.', 'assets/mockup/announcement-hero-v2.png'),
-            'agenda_page_image' => array('Agenda', 'Halaman jadwal kegiatan RT.', 'assets/mockup/agenda-hero-v2.png'),
-            'information_page_image' => array('Informasi', 'Halaman informasi dan layanan warga.', 'assets/mockup/info-hero-art.png'),
-            'gallery_page_image' => array('Galeri', 'Halaman galeri foto kegiatan RT.', 'assets/mockup/gallery-hero-v2.png'),
-            'contact_page_image' => array('Kontak', 'Halaman kontak dan informasi lokasi.', 'assets/mockup/contact-hero-v3.png'),
-            'citizen_login_page_image' => array('Login Warga', 'Latar halaman masuk akun warga.', 'assets/mockup/citizen-login-bg.jpg'),
-            'structure_page_image' => array('Struktur Organisasi', 'Gambar utama halaman struktur organisasi.', 'assets/mockup/home-hero-v4.png'),
-            'footer_banner_jpg' => array('Footer Website', 'Gambar penutup yang tampil di halaman publik.', 'assets/mockup/footer-banner.jpg'),
+            'dashboard_page_image' => array('Dashboard Admin', 'Banner sambutan pada halaman utama admin.', 'assets/mockup/home-hero-v4.webp'),
+            'citizen_dashboard_page_image' => array('Dashboard Warga', 'Ilustrasi banner selamat datang warga. Gunakan gambar tanpa tulisan; nama warga ditampilkan otomatis. Bawaan: gapura & kartu kutipan yang isinya diambil dari Pengaturan → Identitas RT.', 'assets/img/dashboard/portal-hero-v2.webp'),
+            'citizen_footer_image' => array('Footer Portal Warga', 'Ilustrasi kampung & taman di footer dashboard warga. Gunakan gambar lebar tanpa tulisan (mis. 1600 × 200 px); identitas RT dan slogan ditampilkan otomatis di atasnya.', 'assets/img/dashboard/footer-banner-v2.webp'),
+            'home_banner_jpg' => array('Beranda', 'Halaman utama yang dilihat semua pengunjung.', 'assets/mockup/home-banner.webp'),
+            'profile_page_image' => array('Profil', 'Halaman profil dan informasi RT.', 'assets/mockup/information-hero-v2.webp'),
+            'announcement_page_image' => array('Pengumuman', 'Halaman daftar pengumuman untuk warga.', 'assets/mockup/announcement-hero-v2.webp'),
+            'agenda_page_image' => array('Agenda', 'Halaman jadwal kegiatan RT.', 'assets/mockup/agenda-hero-v2.webp'),
+            'information_page_image' => array('Informasi', 'Halaman informasi dan layanan warga.', 'assets/mockup/info-hero-art.webp'),
+            'gallery_page_image' => array('Galeri', 'Halaman galeri foto kegiatan RT.', 'assets/mockup/gallery-hero-v2.webp'),
+            'contact_page_image' => array('Kontak', 'Halaman kontak dan informasi lokasi.', 'assets/mockup/contact-hero-v3.webp'),
+            'citizen_login_page_image' => array('Login Warga', 'Latar halaman masuk akun warga.', 'assets/mockup/citizen-login-bg.webp'),
+            'structure_page_image' => array('Struktur Organisasi', 'Gambar utama halaman struktur organisasi.', 'assets/mockup/home-hero-v4.webp'),
+            'footer_banner_jpg' => array('Footer Website', 'Gambar penutup yang tampil di halaman publik.', 'assets/mockup/footer-banner.webp'),
         );
         $error = '';
         if ($this->input->method(TRUE) === 'POST') {

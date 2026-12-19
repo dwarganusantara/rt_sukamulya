@@ -5,10 +5,10 @@ $footer_wa = preg_replace('/[^0-9]/', '', (string) ($settings['whatsapp'] ?? '')
 $show_landing_footer=uri_string()==='';
 $footer_banner=trim((string)($settings['footer_banner_jpg']??''));
 $has_footer_banner=$footer_banner!=='' && is_file(FCPATH.$footer_banner);
-$header_banner=trim((string)($settings['home_banner_jpg']??'')) ?: 'assets/mockup/home-banner.jpg';
+$header_banner=trim((string)($settings['home_banner_jpg']??'')) ?: 'assets/mockup/home-banner.webp';
 $header_size=is_file(FCPATH.$header_banner) ? @getimagesize(FCPATH.$header_banner) : FALSE;
 $footer_ratio=$header_size && $header_size[0]>0 && $header_size[1]>0 ? $header_size[0].' / '.$header_size[1] : '3 / 1';
-$footer_logo=$settings['logo']??'assets/mockup/logo.png';
+$footer_logo=$settings['logo']??'assets/mockup/logo.webp';
 $footer_brand=$settings['brand_label']??'RT 009/008';
 $footer_subtitle=$settings['brand_subtitle']??'Suka Mulya IV';
 $footer_site=$settings['site_name']??($footer_brand.' '.$footer_subtitle);
@@ -26,7 +26,7 @@ $footer_links=array(
  array('agenda','Agenda Kegiatan','M4 5h16v16H4zM8 3v4M16 3v4M4 11h16M8 15h2M14 15h2'),
  array('keuangan','Laporan & Transparansi','M4 21V13h4v8M10 21V8h4v13M16 21V3h4v18')
 );
-$footer_art=$has_footer_banner?$footer_banner:'assets/mockup/footer-banner.jpg';
+$footer_art=$has_footer_banner?$footer_banner:'assets/mockup/footer-banner.webp';
 ?>
 <?php if(!empty($citizen_shell)): ?><div class="dwb dwb-shell"><?php $this->load->view('citizen/shell_footer'); ?></div><?php endif; ?>
 <?php if($show_landing_footer): ?>
@@ -43,7 +43,7 @@ $footer_art=$has_footer_banner?$footer_banner:'assets/mockup/footer-banner.jpg';
    <a class="footer-clear-illustration" href="<?= site_url('informasi') ?>" aria-label="Lihat informasi aplikasi"><img src="<?= base_url(html_escape($footer_art)) ?>" alt="Ilustrasi lingkungan <?= html_escape($footer_brand) ?>" loading="lazy" decoding="async"></a>
    <svg class="footer-ribbon" viewBox="0 0 900 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#e81123" d="M0 0C170 110 220 85 380 67S640 42 900 100H0Z"/><path fill="#fff" d="M0 40C130 120 260 70 430 82S680 55 900 100H0Z"/><path fill="#e3d9d9" d="M0 78C170 45 210 120 400 91S690 88 900 100H0Z"/></svg>
   </div>
-  <div class="public-footer-meta"><a href="<?= site_url() ?>">&copy; <?= date('Y') ?> <?= html_escape($footer_site) ?></a><a href="<?= site_url('kontak') ?>">Hubungi pengurus <span aria-hidden="true">&rarr;</span></a></div>
+  <div class="public-footer-meta"><a href="<?= site_url() ?>">&copy; <?= date('Y') ?> <?= html_escape($footer_site) ?></a></div>
  </div>
 </footer>
 <?php endif; ?>

@@ -22,10 +22,10 @@ $tab_icons=array('pending'=>'file','approved'=>'check','revision_requested'=>'ed
 // (kartu KK di kiri + suasana warga di gapura RT di kanan).
 $kk_hero_file = 'assets/img/family/kk-verify-hero.png';
 $kk_hero_full = is_file(FCPATH . $kk_hero_file);
-$kk_scene = $kk_hero_full ? $kk_hero_file . '?v=' . filemtime(FCPATH . $kk_hero_file) : 'assets/mockup/home-hero-v4.png';
+$kk_scene = $kk_hero_full ? $kk_hero_file . '?v=' . filemtime(FCPATH . $kk_hero_file) : 'assets/mockup/home-hero-v4.webp';
 ?>
 <header class="akk-hero2<?= $kk_hero_full ? ' is-full' : '' ?>" style="--scene:url('<?= html_escape(base_url($kk_scene)) ?>')">
- <?php if (!$kk_hero_full): ?><img class="akk-hero2-card" src="<?= base_url('assets/img/family/mw-kk-hero.png') ?>" alt="" aria-hidden="true"><?php endif; ?>
+ <?php if (!$kk_hero_full): ?><img class="akk-hero2-card" src="<?= base_url('assets/img/family/mw-kk-hero.webp') ?>" alt="" aria-hidden="true"><?php endif; ?>
  <div class="akk-hero2-copy"><h1>Pengajuan &amp; Verifikasi KK</h1><p>Periksa dan setujui pengajuan data Kartu Keluarga (KK) dari warga.</p><i aria-hidden="true"></i></div>
  <span class="akk-hero2-scene" aria-hidden="true"></span>
  <svg class="akk-hero2-wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C180 6 330 52 520 36s340-40 520-18 160 20 160 20v22H0z" fill="#ffd2b0"/><path d="M0 46c200-20 360 18 560 8s380-30 640-6v12H0z" fill="#ff8a3d"/></svg>

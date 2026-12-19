@@ -6,7 +6,7 @@
  .lsm{display:block;padding:0 14px}
  .lsm-hero{display:block;width:calc(100% + 28px);height:auto;aspect-ratio:941/250;margin:-2px -14px 0;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 100%);mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 100%)}
  .lsm-title-card{position:relative;display:flex;align-items:center;gap:12px;margin:-34px 0 14px;padding:14px 16px 14px 10px;border:1px solid #fff;border-radius:26px;background:#fffaf6;box-shadow:0 10px 24px #c2551a1a;overflow:hidden}
- .lsm-title-card:after{content:"";position:absolute;right:0;bottom:0;width:74px;height:40px;background:url("mockup/mobile-card-leaf.png") right bottom/contain no-repeat;pointer-events:none}
+ .lsm-title-card:after{content:"";position:absolute;right:0;bottom:0;width:74px;height:40px;background:url("mockup/mobile-card-leaf.webp") right bottom/contain no-repeat;pointer-events:none}
  .lsm-title-card>img{width:96px;height:auto;flex:none}
  .lsm-title-card>div{position:relative;z-index:1;padding-left:12px;border-left:1.5px solid #e9ddd2}
  .lsm-title-card h1{margin:0 0 4px;color:#2b1a12;font-size:23px;line-height:1.15;font-weight:900}
@@ -30,7 +30,7 @@
  /* Kartu surat terpilih */
  .lsm-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px;margin:0 0 14px;padding:16px 16px 18px;border:1px solid #fff;border-radius:26px;background:#fffaf6;box-shadow:0 12px 28px #c2551a1a;overflow:hidden;animation:lsm-in .2s ease-out}
  .lsm-card[hidden]{display:none}
- .lsm-card:before,.lsm-card:after{content:"";position:absolute;bottom:0;width:62px;height:32px;background:url("mockup/mobile-card-leaf.png") center/contain no-repeat;pointer-events:none}
+ .lsm-card:before,.lsm-card:after{content:"";position:absolute;bottom:0;width:62px;height:32px;background:url("mockup/mobile-card-leaf.webp") center/contain no-repeat;pointer-events:none}
  .lsm-card:before{left:0;transform:scaleX(-1)}.lsm-card:after{right:0}
  .lsm-card-icon{display:grid;place-items:center;width:104px;height:96px}
  .lsm-card-icon img{width:96px;height:96px;object-fit:contain}
@@ -59,7 +59,7 @@
 @media(prefers-reduced-motion:reduce){.lsm-card{animation:none}}
 @media(max-width:600px){
  /* Sprite ikon surat (di CSS lama hanya untuk .letter-card) */
- .lsm-card-icon .letter-icon{display:block;width:76px;height:76px;flex:0 0 76px;border-radius:12px;background-image:url('mockup/letter-icons-source.png');background-repeat:no-repeat;background-size:1738px 905px;font-size:0}
+ .lsm-card-icon .letter-icon{display:block;width:76px;height:76px;flex:0 0 76px;border-radius:12px;background-image:url('mockup/letter-icons-source.webp');background-repeat:no-repeat;background-size:1738px 905px;font-size:0}
  .lsm-hero{max-width:none!important}
  .lsm-search input{font-weight:500!important}
  .lsm-search input::placeholder{font-weight:500;font-size:15px}

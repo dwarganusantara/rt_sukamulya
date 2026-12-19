@@ -1,0 +1,142 @@
+/* Profil lingkungan publik — versi HP. Logo/header memakai komponen merek aktif aplikasi. */
+@media(max-width:600px){
+ .ppm-page{--ppm-orange:#f2550c;--ppm-navy:#34211d;--ppm-text:#5d514d;padding:0 0 92px!important;background:linear-gradient(180deg,#fff9f3,#fff 70%,#f9ffe9)!important;color:var(--ppm-navy);font-family:Nunito,"Segoe UI",sans-serif}
+ .ppm-page>.prf-hero,.ppm-page>.prf-grid,.ppm-page>.prf-links,.ppm-page>.crd-deco{display:none!important}
+ .ppm-page .mw-header{padding-bottom:4px}
+ .ppm{display:block;padding:0 12px}.ppm *{box-sizing:border-box}
+
+ .ppm-crumb{width:max-content;max-width:100%;min-height:44px;margin:9px 0 0;padding:0 15px;display:flex;align-items:center;gap:9px;border:1px solid #eadfd8;border-radius:999px;background:#fff;color:#6a5b55;font-size:12.5px;font-weight:700;box-shadow:0 5px 14px #6b3c2711}
+ .ppm-crumb a{display:inline-flex;align-items:center;gap:7px;color:var(--ppm-navy)!important}.ppm-crumb a svg{width:17px;height:17px}.ppm-crumb i{color:#9d918b;font-style:normal}.ppm-crumb b{overflow:hidden;color:var(--ppm-orange);text-overflow:ellipsis;white-space:nowrap}
+
+ .ppm-hero{position:relative;min-height:190px;margin:5px -12px 0;padding:27px 43% 28px 12px;overflow:hidden}
+ .ppm-hero>div{position:relative;z-index:1}.ppm-hero h1{margin:0;color:#3e2822;font-size:clamp(28px,8.3vw,38px);font-weight:900;line-height:1.04;letter-spacing:-.03em}.ppm-hero strong{display:block;margin-top:4px;color:var(--ppm-orange);font-size:clamp(20px,6.2vw,27px);font-style:italic;font-weight:900;line-height:1.1}.ppm-hero i{display:block;width:52px;height:4px;margin:13px 0 10px;border-radius:5px;background:var(--ppm-orange)}.ppm-hero p{margin:0;color:#594a45;font-size:12.5px;font-weight:600;line-height:1.4}
+ .ppm-hero>img{position:absolute;right:-7%;bottom:11px;width:58%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,#000 78%,transparent);mask-composite:intersect}
+
+ .ppm-photo{position:relative;height:210px;margin:0;border-radius:22px;overflow:hidden;background:#dce9cf;box-shadow:0 10px 25px #452b1e20}.ppm-photo>img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}.ppm-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#15291bba 0,#14291b72 42%,transparent 70%)}.ppm-photo figcaption{position:absolute;z-index:1;left:22px;bottom:23px;max-width:62%;padding-left:12px;border-left:4px solid var(--ppm-orange);color:#fff;font-size:clamp(18px,5.5vw,25px);font-style:italic;font-weight:900;line-height:1.25;text-shadow:0 2px 8px #0008}
+
+ .ppm-about{position:relative;margin-top:13px;padding:18px 14px 20px;border:1px solid #eee3dc;border-radius:22px;background:#fff;box-shadow:0 8px 22px #55331f12;overflow:hidden}.ppm-about:after{content:"";position:absolute;right:-14px;top:-10px;width:86px;height:72px;background:url('mockup/mobile-card-leaf.webp') right top/contain no-repeat;transform:rotate(-12deg);opacity:.8;pointer-events:none}.ppm-about h2{position:relative;z-index:1;margin:0 0 8px;color:#402922;font-size:22px;font-weight:900;line-height:1.15}.ppm-about>p{position:relative;z-index:1;margin:0 0 14px;color:#5d514d;font-size:13px;line-height:1.5}
+ .ppm-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ppm-stats>div{min-height:76px;padding:10px 11px;display:flex;align-items:center;gap:10px;border-radius:16px}.ppm-stats span{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center}.ppm-stats p{margin:0}.ppm-stats strong{display:block;font-size:23px;font-weight:900;line-height:1}.ppm-stats small{display:block;margin-top:3px;color:#514844;font-size:11.5px;font-weight:700;line-height:1.15}
+ .ppm-stats .is-red{background:#fff0e7;color:#ec5a0a}.ppm-stats .is-blue{background:#edf5ff;color:#2678dc}.ppm-stats .is-green{background:#eff9e8;color:#3b9b17}.ppm-stats .is-purple{background:#f5efff;color:#8443d9}
+ .ppm-cta{position:relative;z-index:1;width:max-content;min-height:44px;margin:16px auto 0;padding:0 24px;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;background:linear-gradient(100deg,#ff7112,#ee4109);color:#fff!important;font-size:14px;font-weight:900;text-decoration:none;box-shadow:0 7px 15px #ef4c1730}.ppm-cta svg{width:18px;height:18px}
+
+ .ppm-links{margin-top:13px;padding:5px 12px;border:1px solid #eee3dc;border-radius:22px;background:#fff;box-shadow:0 8px 22px #55331f12}.ppm-links a{min-height:66px;padding:8px 0;display:grid;grid-template-columns:44px minmax(0,1fr) 18px;align-items:center;gap:11px;color:inherit!important}.ppm-links a+a{border-top:1px solid #eee8e3}.ppm-links>a>span{width:44px;height:44px;display:grid;place-items:center;border-radius:13px}.ppm-links .is-home{background:#fff0e6;color:#ec5a0a}.ppm-links .is-info{background:#fff3db;color:#ef8c06}.ppm-links .is-contact{background:#fff0e6;color:#f2630d}.ppm-links p{margin:0;min-width:0}.ppm-links strong,.ppm-links small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ppm-links strong{color:#3e2923;font-size:14.5px;font-weight:900}.ppm-links small{margin-top:2px;color:#685a54;font-size:11.5px}.ppm-links>a>i{color:var(--ppm-orange);font-size:28px;font-style:normal;font-weight:400}
+
+ .ppm-landscape{height:82px;margin:8px -12px -12px;overflow:hidden;background:linear-gradient(174deg,transparent 0 60%,#b5df55 61%,#62b321 78%,#3d9417 100%)}.ppm-landscape img{width:58%;height:auto;margin:23px 0 0 4%;opacity:.38;filter:saturate(.8)}
+}
+
+@media(max-width:360px){.ppm{padding:0 9px}.ppm-hero{padding-right:37%}.ppm-hero>img{width:62%}.ppm-photo{height:190px}.ppm-about{padding-inline:12px}.ppm-stats>div{padding:9px}.ppm-links{padding-inline:9px}}
+
+/* ===== Desain HP 18 Des 2026 (mockup Profil RT): judul "Profil RT" + nomor oranye, tab menu, kartu foto + kutipan,
+   Tentang dengan ikon + 4 statistik sebaris, tombol Lihat Pengurus RT. Desktop tidak berubah. ===== */
+@media(max-width:600px){
+ .ppm-page{background:#fdf8f3!important}
+ .ppm-hero{min-height:178px;margin:0 -12px;padding:22px 47% 20px 18px;background:linear-gradient(180deg,#fff9f2,#fdf8f3)}
+ .ppm-hero h1{color:#0d1b4a;font-size:clamp(27px,8vw,34px);letter-spacing:-.02em;line-height:1.05}
+ .ppm-hero h1 b{display:block;color:#f56a0c;font-size:clamp(32px,10vw,42px);font-weight:900}
+ .ppm-hero strong{margin-top:6px;color:#0d1b4a;font-size:clamp(15px,4.6vw,19px);font-style:normal;font-weight:600;line-height:1.2}
+ .ppm-hero i{width:46px;height:4px;margin:12px 0 0;background:#f56a0c}
+ .ppm-hero>img{right:0;bottom:0;top:0;width:58%;height:100%;object-fit:cover;object-position:52% 60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent)}
+ .ppm-tabs{position:relative;z-index:1;display:flex;margin:-4px 0 0;padding:5px;border:1px solid #f1e6dc;border-radius:22px;background:#fff;box-shadow:0 8px 22px #c2551a14}
+ .ppm-tabs>*{position:relative;flex:1 1 0;min-width:0;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:17px;color:#0d1b4a!important;font-size:clamp(12.5px,3.7vw,14.5px);font-weight:800;text-decoration:none!important;white-space:nowrap}
+ .ppm-tabs>*+*:not(.is-active):before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:#eee4db}
+ .ppm-tabs>.is-active+*:before{display:none}
+ .ppm-tabs svg{width:24px;height:24px}
+ .ppm-tabs .is-active{background:linear-gradient(160deg,#ff9a3a,#f2620c);color:#fff!important;box-shadow:0 8px 16px #f05a1440}
+ .ppm-photo{display:grid;grid-template-columns:57% minmax(0,1fr);align-items:center;gap:14px;height:auto;margin:14px 0 0;padding:10px;border:1px solid #f1e6dc;border-radius:22px;background:#fff;box-shadow:0 8px 22px #c2551a12;overflow:hidden}
+ .ppm-photo:after{content:"";position:absolute;inset:auto 8px 8px auto;width:52px;height:40px;background:url('mockup/mobile-card-leaf.webp') right bottom/contain no-repeat;opacity:.9;pointer-events:none}
+ .ppm-photo>img{width:100%;height:118px;border-radius:14px;object-fit:cover}
+ .ppm-photo figcaption{position:static;max-width:none;margin:0 4px 0 0;padding:2px 0 2px 12px;border-left:3px solid #f56a0c;color:#0d1b4a;font-size:clamp(13.5px,4vw,16px);font-weight:900;line-height:1.3;text-shadow:none}
+ .ppm-about{margin-top:14px;padding:16px 12px 18px;border-color:#f1e6dc}
+ .ppm-about:after{right:-10px;top:-6px;width:70px;height:58px}
+ .ppm-about-head{position:relative;z-index:1;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;margin:0 0 14px}
+ .ppm-about-head>span{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:linear-gradient(150deg,#ffa043,#f2620c);color:#fff;box-shadow:0 8px 16px #f05a1433}
+ .ppm-about-head h2{margin:0 0 4px;padding-right:34px;color:#0d1b4a;font-size:clamp(17px,5vw,20px)}
+ .ppm-about-head p{margin:0;color:#3d4559;font-size:13px;line-height:1.45}
+ .ppm-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .ppm-stats>div{min-height:64px;padding:8px 6px;gap:5px;border-radius:14px}
+ .ppm-stats span{width:22px;height:22px;flex:0 0 22px}
+ .ppm-stats span svg{width:22px;height:22px}
+ .ppm-stats p{min-width:0}
+ .ppm-stats strong{font-size:20px}
+ .ppm-stats small{font-size:10.5px;font-weight:600;color:#3d4559;overflow-wrap:anywhere}
+ .ppm-stats .is-blue strong{color:#1d3f9a}.ppm-stats .is-green strong{color:#2f8a14}.ppm-stats .is-purple strong{color:#8443d9}.ppm-stats .is-red strong{color:#ec5a0a}
+ .ppm-cta{width:calc(100% - 36px);min-height:48px;margin-top:16px;font-size:15.5px}
+}
+@media(max-width:379px){
+ .ppm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ppm-stats>div{padding:8px 10px;gap:8px}
+ .ppm-stats small{font-size:11.5px}
+ .ppm-hero{padding-right:44%}
+ .ppm-photo>img{height:104px}
+}@media(max-width:600px){
+ .ppm-page .ppm-hero>img{top:0!important;bottom:0!important;height:100%!important;max-height:none!important}
+ .ppm-stats>div{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:5px;row-gap:3px;padding:9px 7px}
+ .ppm-stats>div>p{display:contents}
+ .ppm-stats>div>span{grid-row:1;grid-column:1}
+ .ppm-stats>div strong{grid-row:1;grid-column:2}
+ .ppm-stats>div small{grid-row:2;grid-column:1/-1;margin:0;font-size:11px;line-height:1.2;overflow-wrap:normal;word-break:normal}
+ .ppm-photo{grid-template-columns:55% minmax(0,1fr);gap:12px}
+ .ppm-photo figcaption{font-size:clamp(13px,3.7vw,15px)}
+}
+@media(max-width:379px){.ppm-stats>div{padding:9px 10px}.ppm-stats>div small{font-size:12px}}@media(max-width:600px){.ppm-page .ppm-hero>img{object-position:72% 60%}}
+@media(max-width:360px){.ppm-page .ppm-hero{margin-left:-9px;margin-right:-9px}}
+@media(max-width:379px){.ppm-page .ppm-hero{padding-right:47%}}
+
+/* ===== 19 Des 2026: dipaskan persis ke mockup HP "Profil RT" (941 px = 1 layar).
+   --u = lebar layar / 941; header ringkas, tab dengan latar abu-abu, kartu Tentang ringkas
+   sehingga statistik + tombol "Lihat Pengurus RT" muat satu layar. Desktop tidak berubah. ===== */
+@media(max-width:600px){
+ .ppm-page{--u:calc(min(100vw,600px) / 941);background:#fcf7f3!important}
+ /* Header */
+ .ppm-page .mw-header{height:calc(122 * var(--u));padding:0!important;overflow:hidden;background:
+   radial-gradient(130% 120% at 100% -30%,transparent 0 46%,#ffb547 46.5% 49%,#ffe2b8 49.5% 54%,transparent 54.5%),
+   linear-gradient(180deg,#fffaf5,#fdf6f0)!important;box-shadow:0 calc(4 * var(--u)) calc(14 * var(--u)) #c4855214}
+ .ppm-page .mw-leaves{width:calc(70 * var(--u))!important}
+ .ppm-page .mw-top{align-items:center;height:100%;padding:0 calc(48 * var(--u)) 0 calc(48 * var(--u))}
+ .ppm-page .mw-brand{gap:calc(30 * var(--u))}
+ .ppm-page .mw-logo{width:calc(104 * var(--u))!important;height:calc(92 * var(--u))!important}
+ .ppm-page .mw-brand-tx{padding-left:0!important;border-left:0!important}
+ .ppm-page .mw-app{margin:0!important;color:#0d1b4a!important;font-size:calc(50 * var(--u))!important;font-weight:800!important}
+ .ppm-page .mw-actions{gap:calc(40 * var(--u))!important}
+ .ppm-page .mw-header .mw-actions a{width:calc(92 * var(--u))!important;height:calc(92 * var(--u))!important;color:#0d1b4a!important;box-shadow:0 calc(5 * var(--u)) calc(16 * var(--u)) #9c704a26}
+ .ppm-page .mw-header .mw-actions a.mw-avatar{width:calc(96 * var(--u))!important;height:calc(96 * var(--u))!important}
+ .ppm-page .mw-actions svg{width:calc(44 * var(--u));height:calc(44 * var(--u))}
+ .ppm-page .mw-dot{top:calc(10 * var(--u));right:calc(12 * var(--u));width:calc(22 * var(--u));height:calc(22 * var(--u))}
+ /* Hero */
+ .ppm-page .ppm{padding:0 calc(16 * var(--u))}
+ .ppm-page .ppm-hero{min-height:0;height:calc(330 * var(--u));margin:0 calc(-16 * var(--u));padding:calc(38 * var(--u)) 0 0 calc(60 * var(--u));background:#fcf7f3}
+ .ppm-page .ppm-hero h1{font-size:calc(62 * var(--u));line-height:1.02;font-weight:900;letter-spacing:-.01em}
+ .ppm-page .ppm-hero h1 b{font-size:calc(74 * var(--u))}
+ .ppm-page .ppm-hero strong{max-width:calc(270 * var(--u));margin-top:calc(14 * var(--u));font-size:calc(35 * var(--u));font-weight:600;line-height:1.15}
+ .ppm-page .ppm-hero i{width:calc(95 * var(--u));height:calc(8 * var(--u));margin-top:calc(22 * var(--u))}
+ .ppm-page .ppm-hero>img{left:auto;right:0;top:0!important;width:calc(610 * var(--u))!important;height:calc(360 * var(--u))!important}
+ /* Tab */
+ .ppm-page .ppm-tabs{height:calc(130 * var(--u));margin:0;padding:calc(12 * var(--u));gap:0;border:0;border-radius:calc(40 * var(--u));background:#fff;box-shadow:0 calc(8 * var(--u)) calc(22 * var(--u)) #c2551a17}
+ .ppm-page .ppm-tabs>*{min-height:0;gap:calc(8 * var(--u));border-radius:0;background:#f3f2f0;font-size:calc(28 * var(--u));font-weight:800}
+ .ppm-page .ppm-tabs>.is-active{flex:0 0 calc(214 * var(--u));margin-right:calc(12 * var(--u));border-radius:calc(30 * var(--u));background:linear-gradient(170deg,#ffa23a,#f2620c)}
+ .ppm-page .ppm-tabs>.is-active+*{border-radius:calc(26 * var(--u)) 0 0 calc(26 * var(--u))}
+ .ppm-page .ppm-tabs>:last-child{border-radius:0 calc(26 * var(--u)) calc(26 * var(--u)) 0}
+ .ppm-page .ppm-tabs>*+*:not(.is-active):before{top:28%;bottom:28%;width:calc(3 * var(--u));background:#dedad6}
+ .ppm-page .ppm-tabs svg{width:calc(44 * var(--u));height:calc(44 * var(--u))}
+ /* Foto + kutipan */
+ .ppm-page .ppm-photo{grid-template-columns:calc(490 * var(--u)) minmax(0,1fr);gap:calc(26 * var(--u));margin-top:calc(25 * var(--u));padding:calc(25 * var(--u));border:0;border-radius:calc(44 * var(--u))}
+ .ppm-page .ppm-photo>img{height:calc(230 * var(--u));border-radius:calc(30 * var(--u))}
+ .ppm-page .ppm-photo figcaption{padding-left:calc(30 * var(--u));border-left-width:calc(8 * var(--u));font-size:calc(31 * var(--u));font-style:italic;line-height:1.26}
+ .ppm-page .ppm-photo:after{right:calc(10 * var(--u));bottom:calc(10 * var(--u));width:calc(130 * var(--u));height:calc(70 * var(--u))}
+ /* Tentang */
+ .ppm-page .ppm-about{margin-top:calc(22 * var(--u));padding:calc(30 * var(--u)) calc(32 * var(--u)) calc(36 * var(--u));border:0;border-radius:calc(44 * var(--u))}
+ .ppm-page .ppm-about:after{right:calc(-10 * var(--u));top:calc(6 * var(--u));width:calc(160 * var(--u));height:calc(120 * var(--u))}
+ .ppm-page .ppm-about-head{grid-template-columns:calc(108 * var(--u)) minmax(0,1fr);gap:calc(38 * var(--u));margin-bottom:calc(30 * var(--u))}
+ .ppm-page .ppm-about-head>span{width:calc(108 * var(--u));height:calc(108 * var(--u));border-radius:calc(28 * var(--u))}
+ .ppm-page .ppm-about-head>span svg{width:calc(58 * var(--u));height:calc(58 * var(--u))}
+ .ppm-page .ppm-about-head h2{margin:calc(-4 * var(--u)) 0 calc(6 * var(--u));padding-right:calc(120 * var(--u));font-size:calc(44 * var(--u));font-weight:800}
+ .ppm-page .ppm-about-head p{color:#24365e;font-size:calc(26 * var(--u));line-height:1.24}
+ .ppm-page .ppm-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:calc(16 * var(--u))}
+ .ppm-page .ppm-stats>div{display:grid!important;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:calc(14 * var(--u));row-gap:0;align-items:center;min-height:calc(128 * var(--u));padding:calc(14 * var(--u)) calc(10 * var(--u)) calc(14 * var(--u)) calc(22 * var(--u))!important;border-radius:calc(28 * var(--u))}
+ .ppm-page .ppm-stats>div>span{grid-row:1/3!important;grid-column:1;width:calc(56 * var(--u));height:calc(56 * var(--u));flex:none}
+ .ppm-page .ppm-stats>div>span svg{width:calc(56 * var(--u));height:calc(56 * var(--u))}
+ .ppm-page .ppm-stats>div strong{grid-row:1;grid-column:2;align-self:end;font-size:calc(50 * var(--u));line-height:1}
+ .ppm-page .ppm-stats>div small{grid-row:2!important;grid-column:2!important;align-self:start;margin-top:calc(4 * var(--u))!important;color:#24365e;font-size:calc(21 * var(--u))!important;font-weight:600;line-height:1.2}
+ .ppm-page .ppm-cta{width:calc(756 * var(--u));min-height:calc(94 * var(--u));margin:calc(36 * var(--u)) auto 0;gap:calc(26 * var(--u));font-size:calc(34 * var(--u));font-weight:800}
+ .ppm-page .ppm-cta svg{width:calc(40 * var(--u));height:calc(40 * var(--u))}
+}

@@ -1,0 +1,125 @@
+/* Header portal publik dan warga — gaya krem-oranye RT Digital khusus HP. */
+@media(max-width:767px){
+:root{--uh-navy:#062752;--uh-cream:#fffaf1;--uh-orange:#ffad37;--uh-orange-2:#ffc76d;--uh-line:#f1dec6}
+
+/* Header publik / sebelum login. */
+.portal-body>.site-header{
+  position:relative;isolation:isolate;margin:14px clamp(12px,2vw,30px) 0;border:1px solid #fff;
+  border-radius:34px;background:
+    url('mockup/home-mobile-leaves.webp') left top/145px auto no-repeat,
+    url('mockup/home-mobile-leaves.webp') right top/145px auto no-repeat,
+    linear-gradient(165deg,transparent 66%,#fff0cf 66.4% 78%,transparent 78.4%),
+    linear-gradient(170deg,transparent 73%,var(--uh-orange-2) 73.4% 88%,var(--uh-orange) 88.4%),
+    linear-gradient(110deg,#fffdf8,#fff8ed);
+  box-shadow:0 15px 32px #183b5b20;overflow:visible;color:var(--uh-navy)
+}
+.portal-body>.site-header .nav{position:relative;z-index:1;width:min(1460px,calc(100% - 64px));height:104px;min-height:104px;gap:20px;padding-bottom:10px}
+.portal-body>.site-header .brand{gap:17px;color:var(--uh-navy);font:900 clamp(22px,2vw,32px)/1 Nunito,'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em}
+.portal-body>.site-header .brand img{width:78px;height:72px;object-fit:contain;padding-right:15px;border-right:2px solid #dfcfba}
+.portal-body>.site-header .brand small{margin-top:7px;color:#56677c;font:700 12px/1.2 Nunito,sans-serif;letter-spacing:0}
+.portal-body>.site-header .nav nav{gap:5px;margin-left:auto}
+.portal-body>.site-header .nav nav a{padding:10px 12px;border-radius:999px;color:#193b63;font-size:13px}
+.portal-body>.site-header .nav nav a:hover,.portal-body>.site-header .nav nav a.active{background:#fff1dd;color:#e76d0c}
+.portal-body>.site-header :is(.site-tool,.ptx-bell,.resident-login){display:grid;place-items:center;flex:none;width:54px;height:54px;padding:0;border:1px solid #fff;border-radius:50%;background:#fff;color:var(--uh-navy)!important;box-shadow:0 8px 20px #7b54211b}
+.portal-body>.site-header .site-tools{display:flex;gap:10px}
+.portal-body>.site-header .site-tool.has-new:after{top:7px;right:7px;border:2px solid #fff}
+.portal-body>.site-header .resident-login{margin-left:0}
+.portal-body>.site-header .resident-login span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.portal-body>.site-header .menu-toggle{border:0;border-radius:50%;background:#fff;color:var(--uh-navy);box-shadow:0 6px 16px #7b54211b}
+
+/* Header portal warga / setelah login. */
+.dwb-shell{padding:14px clamp(12px,2vw,30px) 0;background:#fff}
+.dwb-shell .dwh{overflow:visible;border:1px solid #fff;border-radius:34px;color:var(--uh-navy);background:
+  url('mockup/home-mobile-leaves.webp') left top/145px auto no-repeat,
+  url('mockup/home-mobile-leaves.webp') right top/145px auto no-repeat,
+  linear-gradient(165deg,transparent 63%,#fff0cf 63.4% 78%,transparent 78.4%),
+  linear-gradient(170deg,transparent 70%,var(--uh-orange-2) 70.4% 88%,var(--uh-orange) 88.4%),
+  linear-gradient(110deg,#fffdf8,#fff8ed);box-shadow:0 15px 32px #183b5b20
+}
+.dwb-shell .dwh:after,.dwb-shell .dwh-ribbon{display:none}
+.dwb-shell .dwh-top{min-height:104px;padding:0 28px 10px}
+.dwb-shell .dwh-brand{gap:17px;color:var(--uh-navy)}
+.dwb-shell .dwh-brand .dwh-logo{width:78px;height:72px;padding-right:15px;border-right:2px solid #dfcfba}
+.dwb-shell .dwh-brand .dwh-logo img{filter:none}
+.dwb-shell .dwh-brand span{display:grid;align-items:initial;gap:5px;line-height:1}
+.dwb-shell .dwh-brand b{color:var(--uh-navy);font-size:clamp(25px,2.1vw,34px);font-weight:900;letter-spacing:-.02em;text-shadow:none}
+.dwb-shell .dwh-brand small{color:#56677c;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
+.dwb-shell .dwh-actions{gap:12px}
+.dwb-shell :is(.dwh-bell,.dwh-guest-bell){width:56px;height:56px;border:1px solid #fff;background:#fff;color:var(--uh-navy)!important;box-shadow:0 8px 20px #7b54211b}
+.dwb-shell .dwh-guest-bell:after{border-color:#fff}
+.dwb-shell .dwh-actions .dwh-vsep{display:none}
+.dwb-shell .dwh-user>summary{min-height:60px;padding:4px 12px 4px 4px;background:#fff;color:var(--uh-navy);box-shadow:0 8px 20px #7b54211b}
+.dwb-shell .dwh-user>summary:hover{background:#fff7ec}
+.dwb-shell .dwh-user img{width:52px;height:52px;border-color:#fff4e7;box-shadow:none}
+.dwb-shell .dwh-user summary b{color:var(--uh-navy);font-size:16px;text-shadow:none}
+.dwb-shell .dwh-user summary small{color:#6b7787}
+.dwb-shell .dwh-portal{min-height:54px;border:1px solid #fff;background:#fff;color:var(--uh-navy)!important;box-shadow:0 8px 20px #7b54211b}
+.dwb-shell .dwh-burger{background:#fff;color:var(--uh-navy);box-shadow:0 8px 20px #7b54211b}
+.dwb-shell .dwh-nav{border-top:1px solid #f2e2ce;border-radius:0 0 32px 32px;background:#fffaf3e8;box-shadow:none;backdrop-filter:blur(6px)}
+.dwb-shell .dwh-nav .dwb-wrap{min-height:54px}
+.dwb-shell .dwh-nav a{min-height:40px;color:#183a62;font-size:14px}
+.dwb-shell .dwh-nav a+a:before{background:#e9d8c3}
+.dwb-shell .dwh-nav a:hover{background:#fff0dc;color:#e76d0c}
+.dwb-shell .dwh-nav a.on{background:linear-gradient(95deg,#ff9b22,#ff700e);color:#fff;box-shadow:0 5px 13px #e6781833}
+}
+
+/* Header mobile khusus memakai bahasa visual yang sama. */
+@media(max-width:767px){
+  .dm-warm .dm-header{overflow:visible;background:
+    url('mockup/home-mobile-leaves.webp') left top/100px auto no-repeat,
+    linear-gradient(165deg,transparent 69%,#ffe7bd 69.5% 82%,transparent 82.5%),
+    linear-gradient(170deg,transparent 76%,#ffb13e 76.5%),
+    linear-gradient(180deg,#fffdf8,#fff7ed)!important;border-radius:0 0 26px 26px;box-shadow:0 10px 24px #714a1a18}
+  .dm-warm :is(.dm-bell,.dm-account>summary){background:#fff;color:var(--uh-navy)!important}
+}
+@media(max-width:600px){
+  .mw-header{background:
+    url('mockup/home-mobile-leaves.webp') right top/96px auto no-repeat,
+    linear-gradient(165deg,transparent 69%,#ffe7bd 69.5% 82%,transparent 82.5%),
+    linear-gradient(170deg,transparent 76%,#ffb13e 76.5%),
+    linear-gradient(180deg,#fffdf8,#fff7ed)!important;border-radius:0 0 26px 26px;box-shadow:0 10px 24px #714a1a18}
+  .mw-header .mw-actions a{color:var(--uh-navy)}
+}
+
+@media(max-width:767px){
+  /* Semua form/header website versi HP memakai logo default lama. */
+  .portal-body>.site-header .brand img{content:url('mockup/logo.webp')}
+  .portal-body>.site-header .nav{width:calc(100% - 36px);height:86px;min-height:86px;padding-bottom:6px}
+  .portal-body>.site-header .brand img{width:62px;height:58px;padding-right:10px}
+  .portal-body>.site-header .brand{font-size:23px}
+  .portal-body>.site-header .nav nav{top:86px;left:-18px;right:-18px;border-radius:0 0 22px 22px;background:#fffaf4;box-shadow:0 18px 28px #183b5b25}
+}
+@media(max-width:767px){
+  .dwb-shell{padding:0;background:transparent}
+  .dwb-shell .dwh{border:0;border-radius:0 0 26px 26px;background:
+    url('mockup/home-mobile-leaves.webp') left top/98px auto no-repeat,
+    linear-gradient(165deg,transparent 69%,#ffe7bd 69.5% 82%,transparent 82.5%),
+    linear-gradient(170deg,transparent 76%,#ffb13e 76.5%),
+    linear-gradient(180deg,#fffdf8,#fff7ed)}
+  .dwb-shell .dwh-top{min-height:78px;padding:10px 12px 14px}
+  .dwb-shell .dwh-brand{gap:8px}
+  .dwb-shell .dwh-brand .dwh-logo{width:48px;height:48px;padding-right:8px}
+  .dwb-shell .dwh-brand span{display:grid!important}
+  .dwb-shell .dwh-brand b{font-size:17px!important}
+  .dwb-shell .dwh-brand small{max-width:125px;overflow:hidden;text-overflow:ellipsis;font-size:9px}
+  .dwb-shell :is(.dwh-bell,.dwh-guest-bell){width:42px;height:42px}
+  .dwb-shell .dwh-user>summary{min-height:44px;padding:2px}
+  .dwb-shell .dwh-user img{width:40px;height:40px}
+  .dwb-shell .dwh-portal{width:42px;min-height:42px;padding:0;justify-content:center}
+  .dwb-shell .dwh-portal span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .dwb-shell .dwh-burger{width:42px;height:42px}
+}
+@media(max-width:600px){
+  body.portal-body>.site-header{position:sticky!important;top:0!important;left:0!important;right:0!important;width:auto!important;margin:0;border:0;border-radius:0 0 24px 24px!important;background:
+    url('mockup/home-mobile-leaves.webp') left top/92px auto no-repeat,
+    linear-gradient(165deg,transparent 70%,#ffe7bd 70.5% 83%,transparent 83.5%),
+    linear-gradient(170deg,transparent 77%,#ffb13e 77.5%),
+    linear-gradient(180deg,#fffdf8,#fff7ed)!important;box-shadow:0 8px 20px #714a1a18!important}
+  body.portal-body>.site-header .nav{height:72px!important;min-height:72px!important;padding:0 12px 9px!important}
+  .portal-body>.site-header .brand{gap:8px;font-size:17px}
+  .portal-body>.site-header .brand img{width:48px;height:46px;padding-right:8px}
+  .portal-body>.site-header .brand small{max-width:135px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;font-size:9px}
+  .portal-body>.site-header :is(.site-tool,.ptx-bell,.resident-login){width:42px;height:42px}
+  .portal-body>.site-header .nav nav{top:72px}
+}
+@media print{.dwb-shell{padding:0}.dwb-shell .dwh{box-shadow:none}}

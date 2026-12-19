@@ -109,7 +109,7 @@ class Penduduk extends Ops_Controller
         $this->need('akun.invite');
         if ($this->input->method(TRUE) !== 'POST') show_404();
         $back = 'admin/penduduk/keluarga/' . (int) $id;
-        if (!$this->db->table_exists('citizen_resident_links')) $this->back($back, '', 'Tabel tautan akun belum tersedia. Jalankan data_integrity_upgrade.sql.');
+        if (!$this->db->table_exists('citizen_resident_links')) $this->back($back, '', 'Tabel tautan akun belum tersedia. Jalankan database sql/migrations/data_integrity_upgrade.sql.');
         $family = $this->db->get_where('kk_families', array('id' => (int) $id))->row_array();
         if (!$family) show_404();
         if ($family['owner_citizen_id'] === NULL) $this->back($back, '', 'KK ini belum memiliki akun portal warga.');

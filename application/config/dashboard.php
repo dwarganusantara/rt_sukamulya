@@ -5,7 +5,7 @@ $config['dashboard_icons']=array('person'=>'Profil','people'=>'Keluarga','doc'=>
 // Tema heksagon (spesifikasi dashboard warga). Lima tema lama tetap dikenali agar pengaturan tersimpan tidak rusak.
 $config['dashboard_colors']=array('maroon'=>'Merah marun','mint'=>'Mint','orange'=>'Oranye','lavender'=>'Lavender','navy'=>'Biru tua','cream'=>'Krem','cyan'=>'Cyan','peach'=>'Jingga','sky'=>'Biru','rose'=>'Merah muda','lilac'=>'Ungu');
 $config['dashboard_categories']=array('Akun','Kependudukan','Layanan Warga','Keuangan','Informasi','Bantuan');
-$config['dashboard_images']=array('people'=>'portal-warga.png','doc'=>'portal-surat.png','wallet'=>'portal-iuran.png','megaphone'=>'portal-pengumuman.png','calendar'=>'portal-agenda.png','image'=>'portal-galeri.png','chat'=>'portal-chat.png','gear'=>'portal-setting.png','phone'=>'portal-phone.png');
+$config['dashboard_images']=array('people'=>'portal-warga.webp','doc'=>'portal-surat.webp','wallet'=>'portal-iuran.webp','megaphone'=>'portal-pengumuman.webp','calendar'=>'portal-agenda.webp','image'=>'portal-galeri.webp','chat'=>'portal-chat.webp','gear'=>'portal-setting.webp','phone'=>'portal-phone.webp');
 // Array fields: route, label, icon, color, category, dashboard, default favorite, header.
 // 12 menu utama sesuai spesifikasi (urutan = urutan tampil). Menu lain tersedia tetapi default tidak tampil.
 $config['dashboard_registry']=array(
@@ -35,5 +35,5 @@ $config['dashboard_header']=array('home'=>'Beranda','profile'=>'Profil Saya','le
 $config['dashboard_slogan_default']='Satu Warga, Satu Keluarga, Untuk Lingkungan yang Lebih Baik.';
 $config['dashboard_quote_default']='Bersama Membangun Lingkungan yang Lebih Nyaman, Aman dan Guyub.';
 // Ilustrasi bawaan banner & footer (teks tercetak sudah dihapus; identitas RT dirender HTML dari Pengaturan).
-$config['dashboard_hero_default']='assets/img/dashboard/portal-hero-v2.jpg';
-$config['dashboard_footer_default']='assets/img/dashboard/footer-banner-v2.jpg';
+$config['dashboard_hero_default']='assets/img/dashboard/portal-hero-v2.webp';
+$config['dashboard_footer_default']='assets/img/dashboard/footer-banner-v2.webp';

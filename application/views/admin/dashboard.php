@@ -17,7 +17,7 @@ $today_label = $hari[(int) date('w')] . ', ' . (int) date('j') . ' ' . $bulan[(i
 
 // Header: ilustrasi khusus dashboard bila sudah disimpan pemilik; jika belum, pakai Gambar Halaman yang ada.
 $hero_file = 'assets/img/dashboard/admin-hero-3d.png';
-$hero = is_file(FCPATH . $hero_file) ? $hero_file . '?v=' . filemtime(FCPATH . $hero_file) : ($settings['dashboard_page_image'] ?? 'assets/mockup/home-hero-v4.png');
+$hero = is_file(FCPATH . $hero_file) ? $hero_file . '?v=' . filemtime(FCPATH . $hero_file) : ($settings['dashboard_page_image'] ?? 'assets/mockup/home-hero-v4.webp');
 
 // Total warga = anggota penduduk aktif (Data Penduduk); fallback akun warga aktif bila modul penduduk tidak tersedia.
 $resident_total = $resident_stats ? (int) $resident_stats['members'] : ($citizen_count === NULL ? NULL : (int) $citizen_count);

@@ -13,7 +13,7 @@ $top_label=$top_total?trim(($top_unread?$top_unread.' pesan baru dari pengurus. 
 $top_target=$top_unread?'warga/chat':($top_unpaid?'warga/iuran#tagihan':'pengumuman');
 ?>
 <header class="cdx-top">
- <a class="cdx-back" href="<?= site_url('warga') ?>"><?= official_svg('back') ?>Kembali</a>
+<a class="cdx-back app-back" href="<?= site_url('warga') ?>"><?= official_svg('back') ?>Kembali</a>
  <nav class="cdx-crumb" aria-label="Breadcrumb"><?php foreach($crumbs as $i=>$crumb): ?><?php if($i): ?><i>›</i><?php endif; ?><?php if(!empty($crumb[1])): ?><a href="<?= site_url($crumb[1]) ?>"><?= html_escape($crumb[0]) ?></a><?php elseif($i<count($crumbs)-1): ?><span><?= html_escape($crumb[0]) ?></span><?php else: ?><b><?= html_escape($crumb[0]) ?></b><?php endif; ?><?php endforeach; ?></nav>
  <div class="cdx-tools">
   <a class="cdx-tool" href="<?= site_url($top_target) ?>" aria-label="<?= html_escape($top_label) ?>" title="<?= html_escape($top_label) ?>"><?= official_svg('bell') ?><?php if($top_total): ?><b><?= (int)$top_total ?></b><?php endif; ?></a>

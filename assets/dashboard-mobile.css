@@ -1,6 +1,6 @@
 /* Dashboard premium khusus HP/tablet. Tidak ada override desktop >=1024px. */
 .dm-dashboard{display:none}
-@media(max-width:1023px){
+@media(max-width:767px){
  body.dwb.dm-enabled{margin:0;background:#fff2f5;padding-bottom:0}
  .dm-enabled>:is(.dwh,.dwb-main,.dwfoot,.dwfoot2,.live-chat-float){display:none!important}
  .dm-dashboard{display:block;min-height:100dvh;background:radial-gradient(ellipse at 5% 60%,#ffe0e7,transparent 70%),#fff7f8;font-family:var(--dw-font,Nunito,'Segoe UI',sans-serif);color:#101c48;isolation:isolate}
@@ -78,7 +78,7 @@
  .dm-warm .dm-menu-grid>a.tone-green{--tone:#22b14c;background:linear-gradient(170deg,#fbfdf7,#eef7e6)!important}
  .dm-warm .dm-menu-grid>a.tone-purple{--tone:#8b3ff0;background:linear-gradient(170deg,#fbf7fe,#f1e9fc)!important}
  .dm-warm .dm-menu-grid>a.tone-teal{--tone:#0ea5a3}
- .dm-warm .dm-menu-grid>a:after{content:"";position:absolute;left:0;bottom:0;width:62px;height:30px;background:url("mockup/mobile-card-leaf.png") center/contain no-repeat;transform:scaleX(-1);pointer-events:none}
+ .dm-warm .dm-menu-grid>a:after{content:"";position:absolute;left:0;bottom:0;width:62px;height:30px;background:url("mockup/mobile-card-leaf.webp") center/contain no-repeat;transform:scaleX(-1);pointer-events:none}
  .dm-warm .dm-card-art{display:block;grid-column:1/-1;justify-self:stretch;margin:0 -4px}
  .dm-warm .dm-card-art img{display:block;width:100%;height:auto;aspect-ratio:380/180;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 52%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 52%,#000 72%,transparent 100%)}
  .dm-warm .dm-menu-grid .dm-menu-icon{grid-column:1/-1;justify-self:center;width:70px;height:70px;margin:6px 0}
@@ -108,3 +108,5 @@
  .dm-warm .dm-menu-grid{gap:16px;padding-inline:16px}.dm-warm .dm-menu-grid strong{font-size:20px}.dm-warm .dm-card-go{width:50px;height:50px}
 }
 @media(max-width:1023px){.dm-more nav{grid-template-columns:1fr 1fr}.dm-more-exit{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:12px;border:1px solid #f6e3d3;border-radius:14px;background:#fff;color:#c2410c!important;font-weight:800;text-decoration:none}.dm-more-exit svg{width:20px;height:20px;fill:currentColor}}
+/* Logo mobile 2026-12-18: emblem transparan tanpa kotak putih */
+@media(max-width:1023px){.dm-warm .dm-logo-card{background:none;box-shadow:none;border-radius:0}.dm-warm .dm-brand .dm-logo-card img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #00000029)}}

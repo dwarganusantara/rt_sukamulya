@@ -23,7 +23,7 @@ class Keluarga extends CI_Controller
         $this->db->db_debug=FALSE;
         $this->db->save_queries=FALSE;
         $this->load->model('Kk_model'); $this->load->library('Kk_fields');
-        if(!$this->Kk_model->ready()) show_error('Modul keluarga belum diaktifkan. Pengelola perlu menjalankan migrasi kk_scan_upgrade.sql setelah backup.',503);
+        if(!$this->Kk_model->ready()) show_error('Modul keluarga belum diaktifkan. Pengelola perlu menjalankan migrasi database sql/migrations/kk_scan_upgrade.sql setelah backup.',503);
     }
 
     public function index()

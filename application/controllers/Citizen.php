@@ -131,7 +131,7 @@ class Citizen extends CI_Controller
         $id = (int) $this->session->userdata('citizen_id');
         $data = $this->shared();
         $data['citizen'] = $this->db->get_where('citizens', array('id' => $id))->row_array();
-        $profile_photos=glob(FCPATH.'uploads/profiles/citizen_'.$id.'_*')?:array();usort($profile_photos,function($a,$b){return filemtime($b)<=>filemtime($a);});$data['profile_photo']=$profile_photos?'uploads/profiles/'.basename($profile_photos[0]):(($data['citizen']['gender']??'female')==='male'?'assets/mockup/citizen-avatar-male.png':'assets/mockup/citizen-avatar-female.png');
+        $profile_photos=glob(FCPATH.'uploads/profiles/citizen_'.$id.'_*')?:array();usort($profile_photos,function($a,$b){return filemtime($b)<=>filemtime($a);});$data['profile_photo']=$profile_photos?'uploads/profiles/'.basename($profile_photos[0]):(($data['citizen']['gender']??'female')==='male'?'assets/mockup/citizen-avatar-male.webp':'assets/mockup/citizen-avatar-female.webp');
         $data['requests'] = $this->db->where('citizen_id', $id)->order_by('created_at', 'DESC')->limit(5)->get('service_requests')->result_array();
         $data['dues'] = $this->db->where('citizen_id', $id)->order_by('period', 'DESC')->limit(5)->get('dues')->result_array();
         $data['unpaid_count'] = $this->db->where('citizen_id',$id)->where('amount_due > amount_paid',NULL,FALSE)->count_all_results('dues');
@@ -151,6 +151,10 @@ class Citizen extends CI_Controller
             'target' => $chat_unread ? 'warga/chat' : ($dues_open ? 'warga/iuran' : ($this->feature_gate->link_ok('pengumuman', 'warga') ? 'pengumuman' : 'warga')));
         $this->load->model('Dashboard_summary_model');
         $data['mobile_summary'] = $this->Dashboard_summary_model->for_citizen($id);
+        $data['mobile_announcements'] = $this->feature_gate->link_ok('pengumuman', 'warga')
+            ? $this->db->where(array('type'=>'pengumuman','status'=>'published'))->order_by('created_at','DESC')->limit(2)->get('posts')->result_array() : array();
+        $data['mobile_events'] = $this->feature_gate->link_ok('agenda', 'warga')
+            ? $this->db->where(array('type'=>'agenda','status'=>'published'))->where('event_date >=',date('Y-m-d'))->order_by('event_date','ASC')->order_by('event_time','ASC')->limit(2)->get('posts')->result_array() : array();
         $this->load->view('citizen/dashboard', $data);
     }
 
@@ -244,7 +248,7 @@ class Citizen extends CI_Controller
         $profile_photos = glob(FCPATH . 'uploads/profiles/citizen_' . $id . '_*') ?: array();
         usort($profile_photos, function ($a, $b) { return filemtime($b) <=> filemtime($a); });
         $data['has_profile_photo'] = !empty($profile_photos);
-        $data['profile_photo'] = $profile_photos ? 'uploads/profiles/' . basename($profile_photos[0]) : (($data['citizen']['gender']??'female')==='male'?'assets/mockup/citizen-avatar-male.png':'assets/mockup/citizen-avatar-female.png');
+        $data['profile_photo'] = $profile_photos ? 'uploads/profiles/' . basename($profile_photos[0]) : (($data['citizen']['gender']??'female')==='male'?'assets/mockup/citizen-avatar-male.webp':'assets/mockup/citizen-avatar-female.webp');
         $data['profile_counts'] = array(
             'requests' => $this->db->where('citizen_id', $id)->where('status !=', 'draft')->count_all_results('service_requests'),
             'paid_dues' => $this->db->where('citizen_id', $id)->where('amount_paid >= amount_due', NULL, FALSE)->count_all_results('dues'),
@@ -321,7 +325,7 @@ class Citizen extends CI_Controller
         $data['email_feature'] = $this->db->field_exists('notify_email', 'citizens');
         $profile_photos=glob(FCPATH.'uploads/profiles/citizen_'.$id.'_*')?:array();
         usort($profile_photos,function($a,$b){return filemtime($b)<=>filemtime($a);});
-        $data['profile_photo']=$profile_photos?'uploads/profiles/'.basename($profile_photos[0]):(($data['citizen']['gender']??'female')==='male'?'assets/mockup/citizen-avatar-male.png':'assets/mockup/citizen-avatar-female.png');
+        $data['profile_photo']=$profile_photos?'uploads/profiles/'.basename($profile_photos[0]):(($data['citizen']['gender']??'female')==='male'?'assets/mockup/citizen-avatar-male.webp':'assets/mockup/citizen-avatar-female.webp');
         $this->load->view('citizen/profile_edit', $data);
     }
 

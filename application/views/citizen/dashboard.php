@@ -11,12 +11,12 @@ $rt_label = trim((string) ($settings['brand_label'] ?? 'RT 009/008'));
 $rt_area = trim((string) ($settings['brand_subtitle'] ?? 'Suka Mulya IV'));
 $slogan = trim((string) ($settings['slogan'] ?? '')) ?: (string) $this->config->item('dashboard_slogan_default', 'dashboard');
 $slogan_parts = preg_split('/,\s*(?=[^,]*$)/', $slogan, 2); // "Satu Warga, Satu Keluarga," / "Untuk Lingkungan ..."
-$logo = trim((string) ($settings['logo'] ?? '')); if ($logo === '' || !is_file(FCPATH . $logo)) $logo = 'assets/mockup/logo.png';
+$logo = trim((string) ($settings['logo'] ?? '')); if ($logo === '' || !is_file(FCPATH . $logo)) $logo = 'assets/mockup/logo.webp';
 $quote = trim((string) ($settings['citizen_hero_quote'] ?? '')) ?: (string) $this->config->item('dashboard_quote_default', 'dashboard');
 // Gambar bawaan (lama maupun baru) memakai tata letak "scene": papan gapura & kartu kutipan diisi teks dinamis.
 $hero_default = (string) $this->config->item('dashboard_hero_default', 'dashboard');
 $banner = trim((string) ($settings['citizen_dashboard_page_image'] ?? ''));
-$custom_banner = $banner !== '' && is_file(FCPATH . $banner) && !in_array($banner, array($hero_default, 'assets/mockup/portal-hero.png'), TRUE);
+$custom_banner = $banner !== '' && is_file(FCPATH . $banner) && !in_array($banner, array($hero_default, 'assets/mockup/portal-hero.webp'), TRUE);
 if (!$custom_banner) $banner = $hero_default;
 // Header & footer: citizen/shell_header + citizen/shell_footer (data dari helper citizen_shell).
 $css = 'assets/dashboard-icons.css';
@@ -33,13 +33,17 @@ $css = 'assets/dashboard-icons.css';
 <link rel="stylesheet" href="<?= base_url('assets/dashboard-mobile.css') ?>?v=<?= filemtime(FCPATH.'assets/dashboard-mobile.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/responsive-ui.css') ?>?v=<?= filemtime(FCPATH.'assets/responsive-ui.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/theme-runtime.css') ?>?v=<?= filemtime(FCPATH.'assets/theme-runtime.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/unified-header.css') ?>?v=<?= filemtime(FCPATH.'assets/unified-header.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/dashboard-mobile-royal.css') ?>?v=<?= filemtime(FCPATH.'assets/dashboard-mobile-royal.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/dashboard-mobile-v3.css') ?>?v=<?= filemtime(FCPATH.'assets/dashboard-mobile-v3.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/dashboard-warga-mockup.css') ?>?v=<?= filemtime(FCPATH.'assets/dashboard-warga-mockup.css') ?>">
 <?php $this->load->helper('theme'); echo theme_style($settings); ?>
 </head>
 <body class="dwb dm-enabled">
 <a class="dwb-skip" href="#dwb-main">Lewati ke konten</a>
 <?php $this->load->view('citizen/shell_header', array('shell_active' => 'home')); ?>
 
-<?php $this->load->view('citizen/dashboard_mobile',compact('settings','logo','rt_label','rt_area','name','notify','hero_default','dashboard_items','mobile_summary')); ?>
+<?php $this->load->view('citizen/dashboard_mobile',compact('settings','logo','rt_label','rt_area','name','notify','hero_default','dashboard_items','mobile_summary','profile_photo','mobile_announcements','mobile_events')); ?>
 <main id="dwb-main" class="dwb-main dwb-wrap">
  <?php if ($this->session->flashdata('notice')): ?><div class="dwb-notice" role="status"><?= html_escape($this->session->flashdata('notice')) ?></div><?php endif; ?>
  <section class="dwhero<?= $custom_banner ? '' : ' dwhero--scene' ?>" aria-label="Selamat datang">

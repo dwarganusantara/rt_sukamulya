@@ -59,24 +59,24 @@ $letter_name=$catalog[$selected][0]??'Surat Warga';
 <link rel="stylesheet" href="<?= base_url('assets/letter-request.css') ?>?v=<?= filemtime(FCPATH.'assets/letter-request.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/mobile-warm.css') ?>?v=<?= filemtime(FCPATH.'assets/mobile-warm.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/letter-request-mobile.css') ?>?v=<?= filemtime(FCPATH.'assets/letter-request-mobile.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/mobile-orange-shell.css') ?>?v=<?= filemtime(FCPATH.'assets/mobile-orange-shell.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/letter-request-mockup.css') ?>?v=<?= filemtime(FCPATH.'assets/letter-request-mockup.css') ?>">
 <?php
-// Versi HP (desain 14 Nov 2026): lapisan tampilan saja; data, validasi, preview & pengiriman tetap oleh letter-request.js.
+// Versi HP (desain 18 Des 2026, satu kartu formulir): lapisan tampilan saja; data, validasi, preview & pengiriman tetap oleh letter-request.js.
 $lrqm_img=function($f){return base_url('assets/img/letters/'.$f).'?v='.filemtime(FCPATH.'assets/img/letters/'.$f);};
-$lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'Domisili','usaha'=>'Usaha','kematian'=>'Kematian') as $k=>$l)if(isset($catalog[$k]))$lrqm_popular[$k]=$l;
+$lrqx_months=array(1=>'Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des');
+$lrqx_today=$previewNow->format('j').' '.$lrqx_months[(int)$previewNow->format('n')].' '.$previewNow->format('Y');
 ?>
-<main class="lrq mw-page" id="lrq">
+<main class="lrq mw-page mos-page" id="lrq">
 <header class="mw-header mw-only"><?php $this->load->view('site/mobile_brand_header',array('settings'=>$settings)); ?></header>
 <form method="post" enctype="multipart/form-data" id="letter-request-form" novalidate>
 <div class="lrqm-top mw-only">
- <section class="lrqm-title"><a class="lrqm-back" href="<?= site_url('warga/layanan') ?>" aria-label="Kembali ke Layanan Surat"><?= family_icon('back') ?></a><div><h1>Pengajuan Surat</h1><p>Pilih surat, cek data otomatis, lalu ajukan.</p></div><img src="<?= $lrqm_img('mw-req-scene.png') ?>" alt="" aria-hidden="true"></section>
- <ol class="lrqm-steps" aria-label="Tahapan pengajuan"><li class="is-done"><a href="<?= site_url('warga/layanan') ?>"><b><?= family_icon('check') ?></b><span>Pilih Surat</span></a></li><li data-lrqm-step="1" class="is-current"><button type="button" data-lrqm-goto="1"><b>2</b><span>Lengkapi Data</span></button></li><li data-lrqm-step="3"><button type="button" data-lrqm-goto="3"><b>3</b><span>Preview &amp; Ajukan</span></button></li></ol>
- <div class="lrqm-pick">
-  <div class="lrqm-pick-src"><p><?= family_icon('file') ?>Sumber Data Pemohon</p><div><button type="button" data-lrqm-src="kk" <?= $has_kk?'':'disabled' ?> aria-pressed="<?= $source==='kk'?'true':'false' ?>"><span class="ic is-kk" aria-hidden="true"><?= family_icon('people') ?></span><span>Pilih dari Data KK</span></button><button type="button" data-lrqm-src="manual" aria-pressed="<?= $source==='manual'?'true':'false' ?>"><span class="ic is-manual" aria-hidden="true"><?= family_icon('edit') ?></span><span>Isi Manual</span></button></div></div>
-  <?php if($lrqm_popular): ?><div class="lrqm-popular"><p><span aria-hidden="true">&#128293;</span>Surat Populer</p><div role="group" aria-label="Pilih surat populer"><?php foreach($lrqm_popular as $k=>$l): ?><button type="button" data-lrqm-type="<?= html_escape($k) ?>" aria-pressed="<?= $selected===$k?'true':'false' ?>"><?= $l ?></button><?php endforeach; ?></div></div><?php endif; ?>
- </div>
+<div class="lrqy-head"><a class="lrqx-back app-back" href="<?= site_url('warga/layanan') ?>"><?= family_icon('back') ?>Kembali</a></div>
+ <section class="lrqx-hero" aria-labelledby="lrqx-hero-title"><span class="lrqx-hero-ic" aria-hidden="true"><?= family_icon('file') ?></span><div><h1 id="lrqx-hero-title">Pengajuan Surat</h1><p>Ajukan surat keterangan untuk kebutuhan Anda dengan mudah.</p></div><img src="<?= $lrqm_img('mw-req-hero-mock.webp') ?>" alt="" aria-hidden="true"></section>
+ <ol class="lrqm-steps lrqx-steps" aria-label="Tahapan pengajuan"><li data-lrqm-step="1" class="is-current"><button type="button" data-lrqm-goto="1"><b>1</b><span>Isi Data</span></button></li><li data-lrqm-step="3"><button type="button" data-lrqm-goto="3"><b>2</b><span>Konfirmasi</span></button></li><li data-lrqm-step="4"><span class="lrqx-step-end"><b>3</b><span>Selesai</span></span></li></ol>
 </div>
 <header class="lrq-hero">
- <img class="lrq-hero-art" src="<?= base_url('assets/mockup/citizen-services-hero.png') ?>" alt="">
+ <img class="lrq-hero-art" src="<?= base_url('assets/mockup/citizen-services-hero.webp') ?>" alt="">
  <div class="lrq-paper" aria-hidden="true"><span class="lrq-paper-name" id="lrq-paper-name"><?= html_escape(mb_strtoupper($letter_name)) ?></span><span class="lrq-paper-lines"><i></i><i></i><i></i><i></i></span><b><?= family_icon('check') ?></b></div>
  <div class="lrq-wrap lrq-hero-inner">
   <div class="lrq-hero-copy">
@@ -85,7 +85,7 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
    <p>Ajukan surat dengan mudah, pilih data dari Kartu Keluarga (KK) atau isi manual sesuai kebutuhan.</p></div>
   </div>
   <nav class="lrq-steps" aria-label="Tahapan pengajuan">
-   <a class="lrq-back" href="<?= site_url('warga/layanan') ?>"><?= family_icon('back') ?>Kembali</a>
+   <a class="lrq-back app-back" href="<?= site_url('warga/layanan') ?>"><?= family_icon('back') ?>Kembali</a>
    <ol>
    <?php foreach($steps as $i=>$s): ?><li data-step-tab="<?= $i+1 ?>" class="<?= $i===0?'is-current':'' ?>"><button type="button" <?= $i===3?'disabled':'' ?> data-goto="<?= $i+1 ?>"><b><?= $i+1 ?></b><span><strong><?= $s[0] ?></strong><small><?= $s[1] ?></small></span></button></li><?php endforeach; ?>
    </ol>
@@ -94,6 +94,7 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
 </header>
 
 <div class="lrq-wrap">
+<div class="lrqy-tabs mw-only" role="tablist" aria-label="Bagian formulir"><button type="button" role="tab" id="lrqy-tab-pemohon" data-lrqy-tab="pemohon" aria-selected="true"><?= family_icon('person') ?>Data Pemohon</button><button type="button" role="tab" id="lrqy-tab-surat" data-lrqy-tab="surat" aria-selected="false"><?= family_icon('file') ?>Data Surat</button><button type="button" role="tab" id="lrqy-tab-preview" data-lrqy-tab="preview" aria-selected="false" aria-controls="lrq-preview"><?= family_icon('eye') ?>Preview</button></div>
 <?php if($error): ?><div class="lrq-error" role="alert"><?= family_icon('info') ?><span><?= html_escape($error) ?></span></div><?php endif; ?>
 <div class="lrq-grid">
  <section class="lrq-card lrq-main">
@@ -101,7 +102,7 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
   <div class="lrq-step" data-step="1">
    <header class="lrq-head"><span class="lrq-head-ic"><?= family_icon('file') ?></span><div><h2>Data untuk Surat</h2><p>Pilih sumber data pemohon, lalu lengkapi isian sesuai kebutuhan.</p></div></header>
 
-   <section class="lrqm-card is-open" id="lrqm-c-type"><button type="button" class="lrqm-card-head mw-only" aria-expanded="true"><span class="lrqm-card-ic"><?= family_icon('file') ?></span><span>Jenis Surat</span><svg class="lrqm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+   <section class="lrqm-card is-open" id="lrqm-c-type"><span class="lrqx-ic is-green mw-only" aria-hidden="true"><?= family_icon('file') ?></span>
    <label class="lrq-label" for="request-type">Jenis Surat <b>*</b></label>
    <div class="lrq-input"><?= family_icon('file') ?><select name="type" id="request-type" required data-label="Jenis surat"><?php foreach($catalog as $key=>$letter): ?><option value="<?= html_escape($key) ?>" <?= $selected===$key?'selected':'' ?>><?= html_escape($letter[0]) ?></option><?php endforeach; ?></select></div>
    </section>
@@ -111,7 +112,8 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
     <label class="lrq-source-card <?= $has_kk?'':'is-disabled' ?>"><input type="radio" name="data_source" value="kk" <?= $source==='kk'?'checked':'' ?> <?= $has_kk?'':'disabled' ?>><span class="lrq-radio" aria-hidden="true"></span><span class="lrq-source-ic"><?= family_icon('people') ?></span><span><strong>Pilih dari Data KK</strong><small><?= $has_kk?'Gunakan data anggota keluarga yang sudah terdaftar.':'KK Anda belum diverifikasi Admin RT.' ?></small></span></label>
     <label class="lrq-source-card"><input type="radio" name="data_source" value="manual" <?= $source==='manual'?'checked':'' ?>><span class="lrq-radio" aria-hidden="true"></span><span class="lrq-source-ic is-grey"><?= family_icon('edit') ?></span><span><strong>Isi Manual</strong><small>Isi data pemohon secara manual (jika belum terdaftar di KK).</small></span></label>
    </div>
-   <section class="lrqm-card is-open" id="lrqm-c-person"><button type="button" class="lrqm-card-head mw-only" aria-expanded="true"><span class="lrqm-card-ic"><?= family_icon('people') ?></span><span class="lrqm-person-title" data-kk="Data Otomatis dari KK" data-manual="Data Pemohon"><?= $source==='kk'?'Data Otomatis dari KK':'Data Pemohon' ?></span><svg class="lrqm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+   <section class="lrqm-card is-open" id="lrqm-c-person"><span class="lrqx-ic is-blue mw-only" aria-hidden="true"><?= family_icon('people') ?></span><p class="lrqx-title mw-only" id="lrqx-person-title">Sumber Data</p>
+   <div class="lrqx-src mw-only" role="group" aria-labelledby="lrqx-person-title"><button type="button" data-lrqm-src="kk" <?= $has_kk?'':'disabled' ?> aria-pressed="<?= $source==='kk'?'true':'false' ?>"><i aria-hidden="true"></i>Pilih Data KK</button><button type="button" data-lrqm-src="manual" aria-pressed="<?= $source==='manual'?'true':'false' ?>"><i aria-hidden="true"></i>Isi Manual</button></div>
    <?php if(!$has_kk): ?><p class="lrq-hint"><?= family_icon('info') ?><span>Ingin data terisi otomatis? <a href="<?= site_url('warga/keluarga') ?>">Daftarkan Kartu Keluarga</a> lalu tunggu verifikasi Admin RT.</span></p><?php endif; ?>
 
    <?php if($has_kk): ?>
@@ -147,7 +149,7 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
    </div>
    </section>
 
-   <section class="lrqm-card is-open" id="lrqm-c-extra"><button type="button" class="lrqm-card-head mw-only" aria-expanded="true"><span class="lrqm-card-ic"><?= family_icon('file') ?></span><span>Data Tambahan Surat</span><svg class="lrqm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+   <section class="lrqm-card is-open" id="lrqm-c-extra"><span class="lrqx-ic is-orange mw-only" aria-hidden="true"><?= family_icon('edit') ?></span><p class="lrqx-title mw-only">Data Tambahan Surat</p>
    <?php foreach($type_fields as $typeKey=>$fields): if(!$fields || !isset($catalog[$typeKey]))continue; ?>
    <div class="lrq-extra" data-type-fields="<?= html_escape($typeKey) ?>" <?= $selected===$typeKey?'':'hidden' ?>>
     <p class="lrq-section-title"><?= family_icon('file') ?>Data Khusus <?= html_escape($catalog[$typeKey][0]) ?></p>
@@ -175,19 +177,24 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
     </div>
    </div>
    <?php endforeach; ?>
+   </section>
 
+   <p class="lrqy-nosurat mw-only"><?= family_icon('info') ?><span>Jenis surat ini tidak memerlukan data tambahan. Lanjutkan di tab <b>Data Pemohon</b>.</span></p>
+
+   <section class="lrqm-card is-open" id="lrqm-c-purpose"><span class="lrqx-ic is-orange mw-only" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.6V4a1 1 0 0 1 1-1h8.6a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.6 8.6a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.6"/></svg></span>
    <p class="lrq-section-title is-purple"><?= family_icon('edit') ?>Keterangan Pengajuan</p>
    <div class="lrq-fields">
-    <div class="lrqm-purpose mw-only" role="group" aria-label="Pilih keperluan surat"><p>Keperluan surat <b>*</b></p><div><?php foreach(array('Sekolah'=>array('Administrasi sekolah anak','school'),'Kerja'=>array('Melamar pekerjaan','briefcase'),'Administrasi'=>array('Pengurusan administrasi kependudukan','check'),'Lainnya'=>array('','more')) as $pl=>$pv): ?><button type="button" data-lrqm-purpose="<?= html_escape($pv[0]) ?>" aria-pressed="false"><?= $pv[1]==='more'?'<span class="lrqm-dots" aria-hidden="true">&bull;&bull;&bull;</span>':family_icon($pv[1]==='school'?'people':$pv[1]) ?><span><?= $pl ?></span></button><?php endforeach; ?></div></div>
-    <div class="lrq-field is-wide"><label for="f-purpose">Keperluan Surat <b>*</b></label><div class="lrq-input"><?= family_icon('edit') ?><input id="f-purpose" name="purpose" maxlength="255" value="<?= $old('purpose') ?>" required data-label="Keperluan surat" list="lrq-purposes" autocomplete="off" placeholder="Contoh: Untuk keperluan pengurusan administrasi di kelurahan."></div></div>
+    <div class="lrq-field is-wide"><label for="f-purpose">Keperluan<span class="lrqx-dt"> Surat</span> <b>*</b></label><div class="lrqy-chips mw-only" role="group" aria-label="Pilihan keperluan"><?php foreach(array('Sekolah'=>'Keperluan sekolah','Kerja'=>'Keperluan pekerjaan','Administrasi'=>'Keperluan administrasi','Lainnya'=>'') as $chip=>$chipVal): ?><button type="button" data-lrqm-purpose="<?= html_escape($chipVal) ?>" aria-pressed="false"><?= family_icon('check') ?><?= $chip ?></button><?php endforeach; ?></div><div class="lrq-input"><?= family_icon('edit') ?><input id="f-purpose" name="purpose" maxlength="255" value="<?= $old('purpose') ?>" required data-label="Keperluan surat" list="lrq-purposes" autocomplete="off" placeholder="Contoh: Untuk keperluan pengurusan administrasi di kelurahan."></div><small class="lrqx-count mw-only" id="lrqx-purpose-count" aria-hidden="true">0/255</small></div>
     <label class="lrqm-toggle mw-only" for="lrqm-desc-on"><span class="lrqm-toggle-ic" aria-hidden="true"><?= family_icon('file') ?></span><span><b>Tambah Keterangan</b> (Opsional)</span><input type="checkbox" id="lrqm-desc-on" role="switch" aria-controls="lrqm-desc"<?= $raw('description')!==''?' checked':'' ?>><i aria-hidden="true"></i></label>
     <div class="lrq-field is-wide" id="lrqm-desc"><label for="f-desc">Keterangan Tambahan <small>(opsional)</small></label><div class="lrq-input is-plain"><textarea id="f-desc" name="description" rows="3" maxlength="500" placeholder="Tambahkan keterangan jika diperlukan..."><?= $old('description') ?></textarea></div><small class="lrq-count" id="lrq-desc-count">0 / 500</small></div>
    </div>
-   <button type="button" class="lrqm-attach mw-only" data-lrqm-goto="2"><?= family_icon('upload') ?><span>Lampirkan dokumen pendukung <small>(opsional)</small></span><?= family_icon('arrow') ?></button>
    </section>
 
+   <section class="lrqm-card is-open lrqy-attach mw-only"><span class="lrqx-ic is-purple" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg></span><button type="button" class="lrqy-attach-btn" data-lrqm-goto="2"><span><b>Lampiran</b> <small>(opsional)</small><em id="lrqy-attach-name"></em></span><?= family_icon('chevron-right') ?></button></section>
+
+   <section class="lrqm-card is-open lrqx-date mw-only" aria-labelledby="lrqx-date-title"><span class="lrqx-ic is-pink" aria-hidden="true"><?= family_icon('calendar') ?></span><p class="lrqx-title" id="lrqx-date-title">Tanggal Pengajuan</p><p class="lrqx-date-box"><?= family_icon('calendar') ?><span><?= $lrqx_today ?></span></p></section>
+
    <datalist id="lrq-purposes"><?php foreach(array('Administrasi sekolah anak','Melamar pekerjaan','Pengurusan KTP / KK','Pembukaan rekening bank','Pengajuan bantuan sosial','Pengurusan BPJS','Administrasi di kelurahan','Persyaratan menikah') as $j): ?><option value="<?= $j ?>"><?php endforeach; ?></datalist>
-   <div class="lrqm-preview mw-only"><span class="lrqm-card-ic" aria-hidden="true"><?= family_icon('search') ?></span><strong>Preview Surat</strong><img src="<?= $lrqm_img('mw-req-preview.png') ?>" alt="" aria-hidden="true"><button type="button" id="lrqm-preview-open" aria-controls="lrq-preview">Lihat Preview</button></div>
 
    <datalist id="lrq-jobs"><?php foreach(array('Belum/Tidak Bekerja','Mengurus Rumah Tangga','Pelajar/Mahasiswa','Karyawan Swasta','Pegawai Negeri Sipil','Wiraswasta','Buruh Harian Lepas','Pensiunan','Guru','Pedagang') as $j): ?><option value="<?= $j ?>"><?php endforeach; ?></datalist>
    <datalist id="lrq-relations"><?php foreach(array('Anak','Suami','Istri','Orang Tua','Saudara Kandung','Cucu','Menantu','Kerabat','Lainnya') as $j): ?><option value="<?= $j ?>"><?php endforeach; ?></datalist>
@@ -216,6 +223,7 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
    <header class="lrq-head"><span class="lrq-head-ic is-purple"><?= family_icon('check') ?></span><div><h2>Konfirmasi Pengajuan</h2><p>Periksa kembali data sebelum dikirim ke Admin RT.</p></div></header>
    <dl class="lrq-summary" id="lrq-summary"></dl>
    <div class="lrq-confirm-note"><?= family_icon('info') ?><p>Setelah dikirim, pengajuan diverifikasi Admin RT. Anda akan mendapat pemberitahuan ketika pengajuan disetujui.</p></div>
+   <div class="lrqm-preview mw-only"><span class="lrqm-card-ic" aria-hidden="true"><?= family_icon('search') ?></span><strong>Preview Surat</strong><img src="<?= $lrqm_img('mw-req-preview.webp') ?>" alt="" aria-hidden="true"><button type="button" id="lrqm-preview-open" aria-controls="lrq-preview">Lihat Preview</button></div>
   </div>
  </section>
 
@@ -233,8 +241,8 @@ $lrqm_popular=array();foreach(array('surat_pengantar'=>'Pengantar','domisili'=>'
   </section>
  </aside>
 </div>
+<div class="lrqm-bar mw-only"><p class="lrqx-note" id="lrqy-ready" aria-live="polite"><span aria-hidden="true"><?= family_icon('check') ?></span><span><b id="lrqy-ready-text">Lengkapi data bertanda *</b></span></p><button type="button" class="lrqm-submit" id="lrqm-submit"><?= family_icon('send') ?><span id="lrqm-submit-text">Ajukan Surat</span></button><button type="submit" name="action" value="draft" formnovalidate class="lrqm-draft"><?= family_icon('save') ?>Simpan Draft</button></div>
 </div>
-<div class="lrqm-bar mw-only"><button type="submit" name="action" value="draft" formnovalidate class="lrqm-draft"><?= family_icon('save') ?>Simpan Draft</button><button type="button" class="lrqm-submit" id="lrqm-submit"><?= family_icon('send') ?><span id="lrqm-submit-text">Ajukan Surat</span></button></div>
 <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
 </form>
 </main>

@@ -398,7 +398,7 @@ class Kegiatan extends Ops_Controller
             }
         }
         $mine = $this->db->where('citizen_id', $this->citizen_id)->where('patrol_date >=', date('Y-m-d', strtotime('-1 day')))->order_by('patrol_date')->limit(20)->get('patrol_schedules')->result_array();
-        $all = $this->db->select('patrol_date,shift,post_location,officer_name')->where('patrol_date >=', date('Y-m-d'))->where('patrol_date <=', date('Y-m-d', strtotime('+7 days')))
+        $all = $this->db->select('patrol_date,shift,post_location,officer_name,citizen_id')->where('patrol_date >=', date('Y-m-d'))->where('patrol_date <=', date('Y-m-d', strtotime('+7 days')))
             ->order_by('patrol_date')->order_by('shift')->get('patrol_schedules')->result_array();
         $this->render_citizen('ronda', 'Jadwal Ronda', array('mine' => $mine, 'all' => $all, 'shifts' => self::$shifts, 'attendance' => self::$attendance, 'attendance_tones' => self::$attendance_tones));
     }

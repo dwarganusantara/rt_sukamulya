@@ -19,7 +19,7 @@ $css = 'assets/bansos-v2.css';
 <div class="ops bsx">
 <nav class="ops-crumb"><a href="<?= site_url('admin/bansos') ?>">Bantuan Sosial</a><span>›</span><strong><?= ops_e($program['name']) ?></strong></nav>
 
-<section class="bsx-hero" style="--bsx-hero:url('<?= base_url('assets/img/home/home-banner-clean.jpg') ?>')">
+<section class="bsx-hero" style="--bsx-hero:url('<?= base_url('assets/img/home/home-banner-clean.webp') ?>')">
  <span class="bsx-hero-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 25s-11-6.6-11-14.2C13 6.5 16 4 19.3 4c2 0 3.700 1 4.700 2.600C25 5 26.700 4 28.700 4 32 4 35 6.500 35 10.800 35 18.400 24 25 24 25z" fill="#ef4444" stroke="#fff" stroke-width="2.200"/><path d="M6 34.500l7.500-5.500c2.200-1.600 5-1.900 7.400-.8l6.300 2.800c1.500.7 1.700 2.700.4 3.700-.8.600-1.800.7-2.700.4l-5.400-1.900M17.500 37.200l9.800 2.300c1.800.4 3.600 0 5.100-1l9.800-7c1.500-1.100 1.600-3.300.2-4.400-1-.8-2.400-.9-3.500-.2l-8.400 5.100" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
  <div class="bsx-hero-tx">
   <span class="bsx-kicker">Bantuan Sosial</span>

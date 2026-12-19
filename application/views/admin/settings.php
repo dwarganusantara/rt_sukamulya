@@ -1,6 +1,6 @@
 <?php
-$home_banner=$settings['home_banner_jpg']??'assets/mockup/home-banner.jpg';
-$footer_banner=$settings['footer_banner_jpg']??'assets/mockup/footer-banner.jpg';
+$home_banner=$settings['home_banner_jpg']??'assets/mockup/home-banner.webp';
+$footer_banner=$settings['footer_banner_jpg']??'assets/mockup/footer-banner.webp';
 $val=function($key,$fallback='')use($settings){return html_escape($settings[$key]??$fallback);};
 $social_name=function($key)use($settings){
  $value=trim((string)($settings[$key]??''));

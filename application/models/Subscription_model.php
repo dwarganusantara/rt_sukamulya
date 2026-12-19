@@ -17,7 +17,7 @@ class Subscription_model extends CI_Model
     {
         if ($this->ready) return;
         if ($this->db->table_exists('subscription_plan_details')) { $this->ready=TRUE; return; }
-        $sql = file_get_contents(FCPATH.'subscription_upgrade.sql');
+        $sql = file_get_contents(FCPATH.'database sql/migrations/subscription_upgrade.sql');
         foreach (explode(';', $sql) as $statement) if (trim($statement)) $this->db->query($statement);
         $this->ready=TRUE;
     }

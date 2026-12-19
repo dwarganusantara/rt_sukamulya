@@ -1,4 +1,4 @@
-.qlv-hero:after{right:150px;width:276px;background-image:url('mockup/quick-links-hero.png')}.qlv-eyebrow{display:block;margin-bottom:3px;color:var(--theme-accent,#f0501a);font-size:12px;font-weight:800;letter-spacing:.06em}
+.qlv-hero:after{right:150px;width:276px;background-image:url('mockup/quick-links-hero.webp')}.qlv-eyebrow{display:block;margin-bottom:3px;color:var(--theme-accent,#f0501a);font-size:12px;font-weight:800;letter-spacing:.06em}
 .admin-body #quick-status{width:150px;height:38px;margin:0;padding:0 10px;border:1px solid #d7e0eb;border-radius:9px;background:#fff;color:#0a2858;font-size:13px}
 .qlv-list table{min-width:1000px}.qlv-list td:nth-child(4),.qlv-list td:nth-child(5){white-space:normal}
 .qlv-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;background:var(--tint-bg);color:var(--tint);font-size:22px}.qlv-icon{overflow:hidden}.qlv-icon img{width:44px;height:44px;object-fit:cover}

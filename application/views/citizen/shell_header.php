@@ -21,9 +21,9 @@ $sh_svg = function ($d, $s = 24) { return '<svg class="dui-line" width="' . $s .
 $sh_extra = array('megaphone' => 'M3 10v4l3 .5L17 19V5L6 9.5zM17 9.5a3 3 0 0 1 0 5M7 15l1 5h3l-1-4', 'info' => 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01');
 $sh_icon = function ($key, $s = 24) use ($sh_icons, $sh_extra, $sh_svg) { $n = $sh_icons[$key] ?? 'home'; return isset($sh_extra[$n]) ? $sh_svg($sh_extra[$n], $s) : dui_line($n, $s); };
 ?>
-<header class="dwh"><svg class="dwh-ribbon" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true"><path d="M260 0C430 60 640 82 900 30V0Z" fill="#ffffff" opacity=".10"/><path d="M380 0C540 44 700 58 900 14V0Z" fill="#ff3150" opacity=".35"/><path d="M470 0C600 30 740 40 900 6" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M330 0C500 52 690 70 900 22" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/></svg>
+<header class="dwh"><svg class="dwh-ribbon" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true"><path d="M260 0C430 60 640 82 900 30V0Z" fill="#ffffff" opacity=".10"/></svg>
  <div class="dwh-top dwb-wrap">
-  <a class="dwh-brand" href="<?= site_url('warga') ?>"><i class="dwh-logo"><img src="<?= base_url(html_escape($sh['logo_icon'])) ?>" alt="Logo <?= html_escape($sh['app']) ?>"></i><span><b><?= html_escape($sh['app_l1']) ?></b><?php if ($sh['app_l2'] !== ''): ?><b><?= html_escape($sh['app_l2']) ?></b><?php endif; ?></span></a>
+  <a class="dwh-brand" href="<?= site_url($sh_guest ? '' : 'warga') ?>"><i class="dwh-logo"><img src="<?= base_url('assets/mockup/logo.webp') ?>" alt="Logo RT"></i><span><b>RT Digital</b></span></a>
   <?php /* Kotak lokasi RT di header dihapus (permintaan desain) — identitas RT tetap tampil di konten halaman. */ ?>
   <div class="dwh-actions">
    <?php if ($sh_guest): ?>

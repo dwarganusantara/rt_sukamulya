@@ -91,7 +91,7 @@ $mini = function ($p, $big = FALSE) {
 
 <?php elseif ($tab === 'logo'): ?>
  <header class="tm-card-head"><div><h2>Ikon &amp; Logo</h2><p>Logo tampil di sidebar dan halaman publik. Gunakan PNG, WebP, atau JPG (maks. 1 MB, 32–2000 px). SVG tidak diterima demi keamanan.</p></div><button class="tm-btn ghost small" type="submit" name="go" value="reset_section"><?= official_svg('swap') ?>Reset Bagian Ini</button></header>
- <?php $logo = $work['brand']['logo'] ?: ($this->Content_model->settings()['logo'] ?? 'assets/mockup/logo.png'); ?>
+ <?php $logo = $work['brand']['logo'] ?: ($this->Content_model->settings()['logo'] ?? 'assets/mockup/logo.webp'); ?>
  <div class="tm-logo">
   <span class="tm-logo-preview"><img src="<?= base_url(ops_e($logo)) ?>" alt="Logo saat ini" data-tm-logo-img></span>
   <div><label class="tm-file"><?= official_svg('upload') ?><span>Pilih logo baru</span><input type="file" name="logo" accept="image/png,image/webp,image/jpeg" data-tm-logo></label>
