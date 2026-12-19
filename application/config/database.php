@@ -10,7 +10,7 @@ if (getenv('DB_USER')) {
 } elseif (!empty($db_secrets['db_user'])) {
     $db_user = (string) $db_secrets['db_user']; $db_pass = (string) ($db_secrets['db_pass'] ?? 'Barlok15@1234');
 } else {
-    $db_user = 'root'; $db_pass = getenv('DB_PASS') ?: '';
+    $db_user = 'root'; $db_pass = getenv('DB_PASS') ?: 'Barlok15@1234';
 }
 $db['default'] = array(
     'dsn' => '', 'hostname' => getenv('DB_HOST') ?: 'localhost',
